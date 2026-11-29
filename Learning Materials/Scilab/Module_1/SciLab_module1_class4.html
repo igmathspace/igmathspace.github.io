@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Lesson 4 | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Lesson 4 of 7</div>
+  <h2><span class="noprint">📘 </span>Relational and Logical Operators, Mathematical and Trigonometric Functions</h2>
+  <p class="lead">Notes for students with no earlier knowledge of computers or coding. We learn to compare values and use standard functions step by step.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>What you will learn in this lesson</h3>
+<ul>
+<li>How to compare two values using the relational operators</li>
+<li>How to combine conditions using the logical operators &amp;, | and ~</li>
+<li>How to use the standard mathematical functions such as <code>sqrt</code>, <code>exp</code>, <code>log</code> and <code>abs</code></li>
+<li>How to round numbers with <code>round</code>, <code>floor</code>, <code>ceil</code> and <code>fix</code></li>
+<li>How to use the trigonometric functions with angles in radians and in degrees</li>
+</ul>
+
+<h3>1. Relational operators</h3>
+<div class="def"><h4>Definition: Relational operator</h4>
+<p>A relational operator compares two values and tells whether the comparison is true or false. For example, <code>3 &lt; 4</code> asks the question "Is 3 less than 4?".</p></div>
+<div class="def"><h4>Definition: Boolean value</h4>
+<p>A boolean value is a value that can be only one of two things: true or false. Scilab writes <b>T</b> for true and <b>F</b> for false. The answer of every comparison is a boolean value.</p></div>
+<div class="tbl"><table>
+<tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+<tr><td><code>&lt;</code></td><td>less than</td><td><code>3 &lt; 4</code></td><td>T</td></tr>
+<tr><td><code>&lt;=</code></td><td>less than or equal to</td><td><code>5 &lt;= 5</code></td><td>T</td></tr>
+<tr><td><code>&gt;</code></td><td>greater than</td><td><code>3 &gt; 4</code></td><td>F</td></tr>
+<tr><td><code>&gt;=</code></td><td>greater than or equal to</td><td><code>4 &gt;= 4</code></td><td>T</td></tr>
+<tr><td><code>==</code></td><td>equal to</td><td><code>2 == 3</code></td><td>F</td></tr>
+<tr><td><code>~=</code> or <code>&lt;&gt;</code></td><td>not equal to</td><td><code>2 ~= 3</code></td><td>T</td></tr>
+</table></div>
+<pre class="code">--&gt;3 &lt; 4
+ ans  =
+
+  T
+
+--&gt;1 == 2
+ ans  =
+
+  F
+
+--&gt;1 == 1.0
+ ans  =
+
+  T
+
+--&gt;a = 1; b = 2;
+--&gt;a == b
+ ans  =
+
+  F</pre>
+<p>Both 1 and 1.0 are the same number, so the comparison <code>1 == 1.0</code> is true. A comparison can also use variables. Scilab uses the latest value stored in each variable.</p>
+<h4>Do not confuse = with ==</h4>
+<ul>
+<li><code>=</code> is the <b>assignment</b> operator. It stores a value in a variable: <code>a = 5</code>.</li>
+<li><code>==</code> is the <b>equality</b> operator. It asks whether two values are equal: <code>a == 5</code>.</li>
+</ul>
+<p>Arithmetic is done before comparison. So <code>2 + 3 &gt; 4</code> is first changed to <code>5 &gt; 4</code>, and the answer is T.</p>
+
+<h3>2. Logical operators</h3>
+<div class="def"><h4>Definition: Logical operator</h4>
+<p>A logical operator combines or changes boolean values (T and F). It is used when we need to check more than one condition together.</p></div>
+<div class="tbl"><table>
+<tr><th>Operator</th><th>Name</th><th>Meaning</th></tr>
+<tr><td><code>&amp;</code></td><td>AND</td><td>T only when <b>both</b> conditions are true</td></tr>
+<tr><td><code>|</code></td><td>OR</td><td>T when <b>at least one</b> condition is true</td></tr>
+<tr><td><code>~</code></td><td>NOT (complement)</td><td>Reverses the value: T becomes F and F becomes T</td></tr>
+</table></div>
+<h4>Truth table</h4>
+<div class="tbl"><table>
+<tr><th>A</th><th>B</th><th>A &amp; B</th><th>A | B</th><th>~A</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+</table></div>
+<p>Let us take a variable <code>x = 5</code>. We check some conditions on it:</p>
+<pre class="code">--&gt;x = 5;
+
+--&gt;(x &gt; 2) &amp; (x &lt; 10)
+ ans  =
+
+  T
+
+--&gt;(x &gt; 7) | (x &lt; 3)
+ ans  =
+
+  F
+
+--&gt;~(x == 5)
+ ans  =
+
+  F</pre>
+<ul>
+<li>The first command asks "Is x greater than 2 <b>and</b> less than 10?". Both are true, so the answer is T.</li>
+<li>The second asks "Is x greater than 7 <b>or</b> less than 3?". Both are false, so the answer is F.</li>
+<li>The third reverses the result of <code>x == 5</code>, which is T. So the answer is F.</li>
+</ul>
+<p><b>Good practice:</b> write each condition inside its own brackets when you combine them, as shown above.</p>
+
+<h3>3. Mathematical functions</h3>
+<div class="def"><h4>Definition: Function</h4>
+<p>A function is a ready-made set of instructions with a name. We give it a value, called the <b>argument</b>, inside brackets. It does the calculation and gives back a result. In <code>sqrt(16)</code>, <code>sqrt</code> is the function and 16 is the argument.</p></div>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+<tr><td><code>abs(x)</code></td><td>Absolute value</td><td><code>abs(-%pi)</code></td><td>3.1415927</td></tr>
+<tr><td><code>sqrt(x)</code></td><td>Square root</td><td><code>sqrt(2)</code></td><td>1.4142136</td></tr>
+<tr><td><code>exp(x)</code></td><td>e raised to the power x</td><td><code>exp(2.5)</code></td><td>12.182494</td></tr>
+<tr><td><code>log(x)</code></td><td>Natural logarithm (base e)</td><td><code>log(10)</code></td><td>2.3025851</td></tr>
+<tr><td><code>log10(x)</code></td><td>Logarithm to base 10</td><td><code>log10(1000)</code></td><td>3</td></tr>
+<tr><td><code>log2(x)</code></td><td>Logarithm to base 2</td><td><code>log2(8)</code></td><td>3</td></tr>
+<tr><td><code>modulo(a,b)</code></td><td>Remainder of a divided by b</td><td><code>modulo(5,2)</code></td><td>1</td></tr>
+</table></div>
+<pre class="code">--&gt;sqrt(2)
+ ans  =
+
+    1.4142136
+
+--&gt;exp(2.5)
+ ans  =
+
+    12.182494
+
+--&gt;log10(1000)
+ ans  =
+
+    3.
+
+--&gt;modulo(5, 2)
+ ans  =
+
+    1.</pre>
+<p>The logarithm of a negative number is not a real number. Scilab does not stop with an error. It gives a complex number as the answer, for example <code>log(-10)</code> gives <code>2.3025851 + 3.1415927i</code>.</p>
+
+<h4>Rounding functions</h4>
+<p>These functions change a decimal number into a whole number in different ways.</p>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Rule</th><th>1.2</th><th>1.5</th><th>1.9</th><th>-1.2</th></tr>
+<tr><td><code>round</code></td><td>Nearest whole number</td><td>1</td><td>2</td><td>2</td><td>-1</td></tr>
+<tr><td><code>floor</code></td><td>Next lower whole number</td><td>1</td><td>1</td><td>1</td><td>-2</td></tr>
+<tr><td><code>ceil</code></td><td>Next higher whole number</td><td>2</td><td>2</td><td>2</td><td>-1</td></tr>
+<tr><td><code>fix</code></td><td>Drops the decimal part (towards zero)</td><td>1</td><td>1</td><td>1</td><td>-1</td></tr>
+</table></div>
+<pre class="code">--&gt;floor(-1.2)
+ ans  =
+
+  - 2.
+
+--&gt;ceil(1.2)
+ ans  =
+
+    2.</pre>
+<p>The function <code>sign(x)</code> gives 1 for a positive number, -1 for a negative number and 0 for zero.</p>
+
+<h3>4. Trigonometric functions: commands in radians and in degrees</h3>
+<p>An angle can be measured in two units: <b>degrees</b> and <b>radians</b>. Scilab has one set of commands for angles in radians and a separate set of commands for angles in degrees. We must choose the set that matches the unit of our angle.</p>
+<div class="def"><h4>Definition: Radian</h4>
+<p>A radian is a unit for measuring angles, just like a degree. The two units are related by 180° = π radians. So 90° = π/2 radians and 30° = π/6 radians. In Scilab, π is written as <code>%pi</code>.</p></div>
+<div class="def"><h4>Definition: Trigonometric function</h4>
+<p>A trigonometric function (sine, cosine, tangent) gives a number for a given angle. An inverse trigonometric function does the opposite: it takes the number and gives back the angle.</p></div>
+
+<h4>4.1 Commands for angles in radians</h4>
+<p>The basic commands <code>sin</code>, <code>cos</code> and <code>tan</code> expect the angle in <b>radians</b>. The inverse commands <code>asin</code>, <code>acos</code> and <code>atan</code> give the angle in <b>radians</b>.</p>
+<pre class="code">--&gt;sin(%pi/6)
+ ans  =
+
+    0.5
+
+--&gt;cos(%pi/3)
+ ans  =
+
+    0.5
+
+--&gt;tan(%pi/4)
+ ans  =
+
+    1.</pre>
+<p>These are sin 30°, cos 60° and tan 45°, with the angles written as π/6, π/3 and π/4 radians.</p>
+
+<h4>4.2 Commands for angles in degrees</h4>
+<p>Scilab also has commands that take the angle directly in <b>degrees</b>. The name is the same as before with the letter <b>d</b> added at the end: <code>sind</code>, <code>cosd</code> and <code>tand</code>. The inverse commands <code>asind</code>, <code>acosd</code> and <code>atand</code> give the angle in <b>degrees</b>.</p>
+<pre class="code">--&gt;sind(30)
+ ans  =
+
+    0.5
+
+--&gt;cosd(60)
+ ans  =
+
+    0.5
+
+--&gt;tand(45)
+ ans  =
+
+    1.</pre>
+
+<h4>4.3 All the commands at a glance</h4>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Angle in radians</th><th>Angle in degrees</th></tr>
+<tr><td>Sine</td><td><code>sin(x)</code></td><td><code>sind(x)</code></td></tr>
+<tr><td>Cosine</td><td><code>cos(x)</code></td><td><code>cosd(x)</code></td></tr>
+<tr><td>Tangent</td><td><code>tan(x)</code></td><td><code>tand(x)</code></td></tr>
+<tr><td>Cotangent</td><td><code>cotg(x)</code></td><td><code>cotd(x)</code></td></tr>
+<tr><td>Secant</td><td><code>sec(x)</code></td><td><code>secd(x)</code></td></tr>
+<tr><td>Cosecant</td><td><code>csc(x)</code></td><td><code>cscd(x)</code></td></tr>
+<tr><td>Inverse sine (answer is an angle)</td><td><code>asin(x)</code></td><td><code>asind(x)</code></td></tr>
+<tr><td>Inverse cosine (answer is an angle)</td><td><code>acos(x)</code></td><td><code>acosd(x)</code></td></tr>
+<tr><td>Inverse tangent (answer is an angle)</td><td><code>atan(x)</code></td><td><code>atand(x)</code></td></tr>
+</table></div>
+<p>Here secant = 1/cosine, cosecant = 1/sine and cotangent = 1/tangent.</p>
+
+<h4>4.4 Inverse trigonometric functions</h4>
+<pre class="code">--&gt;asin(0.5)
+ ans  =
+
+    0.5235988
+
+--&gt;asind(0.5)
+ ans  =
+
+    30.</pre>
+<p>Both commands ask "which angle has the sine 0.5?". <code>asin</code> answers in radians (0.5235988 = π/6) and <code>asind</code> answers in degrees (30°). In the same way, <code>acos(0.5)</code> gives 1.0471976 radians, <code>acosd(0.5)</code> gives 60°, <code>atan(1)</code> gives 0.7853982 radians and <code>atand(1)</code> gives 45°.</p>
+
+<h4>4.5 Converting between degrees and radians</h4>
+<ul>
+<li>Degrees to radians: multiply by <code>%pi/180</code></li>
+<li>Radians to degrees: multiply by <code>180/%pi</code></li>
+</ul>
+<pre class="code">--&gt;x = 45 * %pi / 180
+ x  =
+
+    0.7853982
+
+--&gt;sin(x)
+ ans  =
+
+    0.7071068
+
+--&gt;sind(45)
+ ans  =
+
+    0.7071068
+
+--&gt;asin(1) * 180 / %pi
+ ans  =
+
+    90.</pre>
+<p>The first command changes 45° into radians and stores it in <code>x</code>. The next two commands show that <code>sin(x)</code> and <code>sind(45)</code> give the same answer. The last command changes the radian answer of <code>asin(1)</code> (that is, π/2) into 90°.</p>
+
+<h4>4.6 The most common mistake</h4>
+<p>If we give an angle in degrees to <code>sin</code>, the answer is wrong, because <code>sin</code> reads the number as radians.</p>
+<pre class="code">--&gt;sin(45)
+ ans  =
+
+    0.8509035
+
+--&gt;sin(45 * %pi / 180)
+ ans  =
+
+    0.7071068</pre>
+<p>The first command treats 45 as 45 <b>radians</b>, so the answer is not the sine of 45°. The second command converts 45° to radians first and gives the correct value. The command <code>sind(45)</code> does this conversion automatically.</p>
+<p><b>Rule:</b> if the angle is in degrees, use <code>sind</code>, <code>cosd</code>, <code>tand</code>, or multiply the angle by <code>%pi/180</code>. If the angle is in radians, use <code>sin</code>, <code>cos</code>, <code>tan</code>.</p>
+
+<h4>4.7 A note on accuracy</h4>
+<p>The computer stores numbers with limited precision. So <code>cos</code> of 90° does not come out exactly 0 when the angle is changed to radians. The degree command gives exact zero here:</p>
+<pre class="code">--&gt;cos(90 * %pi / 180)
+ ans  =
+
+    6.123D-17
+
+--&gt;cosd(90)
+ ans  =
+
+    0.</pre>
+<p>The number <code>6.123D-17</code> means 6.123 × 10<sup>−17</sup>, which is practically zero. It appears only because π cannot be stored exactly.</p>
+
+<h4>4.8 A small program</h4>
+<p>A program to check the identity sin²θ + cos²θ = 1 for θ = 10 radians:</p>
+<pre class="code">// Check sin^2 + cos^2 = 1
+theta = 10;
+s = sin(theta);
+c = cos(theta);
+result = s^2 + c^2;
+disp(result)</pre>
+<p>The program displays <code>1.</code>, as the identity says.</p>
+
+<h3>5. Summary</h3>
+<ul>
+<li>Relational operators <code>&lt;  &lt;=  &gt;  &gt;=  ==  ~=</code> compare two values. The answer is a boolean value: T or F.</li>
+<li><code>=</code> stores a value in a variable. <code>==</code> checks whether two values are equal.</li>
+<li>Logical operators combine conditions: <code>&amp;</code> (AND), <code>|</code> (OR), <code>~</code> (NOT).</li>
+<li>A function takes an argument and returns a result. Common ones are <code>abs</code>, <code>sqrt</code>, <code>exp</code>, <code>log</code>, <code>log10</code>, <code>log2</code> and <code>modulo</code>.</li>
+<li><code>round</code>, <code>floor</code>, <code>ceil</code> and <code>fix</code> convert a decimal number to a whole number in different ways.</li>
+<li><code>sin</code>, <code>cos</code>, <code>tan</code> take the angle in radians. <code>sind</code>, <code>cosd</code>, <code>tand</code> take the angle in degrees.</li>
+<li><code>asin</code>, <code>acos</code>, <code>atan</code> give the angle in radians. <code>asind</code>, <code>acosd</code>, <code>atand</code> give the angle in degrees.</li>
+<li>Degrees × π/180 = radians, and radians × 180/π = degrees.</li>
+</ul>
+
+<h3>6. Review questions</h3>
+<p><b>Short answer</b></p>
+<ol>
+<li>What is a boolean value?</li>
+<li>List the relational operators of Scilab.</li>
+<li>What is the difference between <code>=</code> and <code>==</code>?</li>
+<li>What is a function? What is an argument?</li>
+<li>In which unit does Scilab take the angle in trigonometric functions?</li>
+</ol>
+<p><b>Descriptive</b></p>
+<ol start="6">
+<li>Explain the logical operators with a truth table.</li>
+<li>Explain the four rounding functions with examples.</li>
+<li>Write the commands to find sin 30° in radian mode and in degree mode. Explain the difference.</li>
+<li>Explain any four mathematical functions of Scilab with examples.</li>
+</ol>
+<p><b>Find the output</b></p>
+<ol start="10">
+<li><code>7 &gt; 5 &amp; 2 &gt; 3</code></li>
+<li><code>~(4 == 4)</code></li>
+<li><code>floor(-2.5)</code></li>
+<li><code>round(2.5)</code></li>
+<li><code>modulo(17, 5)</code></li>
+</ol>
+<p><i>Answers:</i> 10. F; 11. F; 12. -3; 13. 3; 14. 2</p>
+
+<p class="ref">References: Sandeep Nagar, <i>Introduction to Scilab</i> (Apress, 2017), Ch 2 §2.9.1, §2.10.1 and Ch 3 §3.4; Hema Ramachandran and Achuthsankar S. Nair, <i>Scilab: A Free Software to MATLAB</i> (S. Chand, 2012), Ch 3 §3.4–3.10.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>

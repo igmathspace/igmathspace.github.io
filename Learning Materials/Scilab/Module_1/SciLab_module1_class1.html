@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Lesson 1 | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Lesson 1 of 7</div>
+  <h2><span class="noprint">📘 </span>Introduction to Scilab</h2>
+  <p class="lead">Notes for students with no earlier knowledge of computers or coding. We start from the very beginning and go step by step.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>What you will learn in this lesson</h3>
+<ul>
+<li>What a computer program and software are</li>
+<li>What numerical computing is and why we need it</li>
+<li>What free and open-source software means</li>
+<li>What Scilab is, where it came from, and what it is used for</li>
+<li>How Scilab differs from MATLAB and Octave</li>
+</ul>
+
+<h3>1. First, some basic ideas</h3>
+<div class="def"><h4>Definition: Computer program</h4>
+<p>A computer program is a list of instructions, written step by step, that tells a computer what to do. A computer cannot think for itself. It does exactly what the instructions say, in order.</p>
+<p><i>Example:</i> A recipe is a list of steps for a cook. A program is a recipe for a computer.</p></div>
+<div class="def"><h4>Definition: Programming language</h4>
+<p>A programming language is a special language used to write instructions for a computer. People talk to each other in English or Malayalam. Programmers talk to a computer in languages such as C, Python, Java and Scilab.</p></div>
+<div class="def"><h4>Definition: Software</h4>
+<p>Software is a set of programs that run on a computer to do a job. A web browser, a game and Scilab are software. The physical parts (screen, keyboard, processor) are called hardware.</p></div>
+<div class="def"><h4>Definition: Source code</h4>
+<p>Source code is the text of the instructions written by a programmer. If you can read and change the source code, you can see exactly how the software works.</p></div>
+
+<h3>2. What is numerical computing?</h3>
+<div class="def"><h4>Definition: Numerical computing</h4>
+<p>Numerical computing is the branch of mathematics in which mathematical problems are solved on a computer by working with numbers. The answers come out as numbers, usually approximate ones.</p></div>
+
+<h4>2.1 Two ways to solve a mathematical problem</h4>
+<p><b>Analytical method:</b> we use pencil, paper and mathematical rules to get an exact formula. <i>Example:</i> solving x² = 2 by hand gives x = √2. It is exact, but we still do not know its value as a number.</p>
+<p><b>Numerical method:</b> the computer calculates the answer as a number. It tells us quickly that √2 is about 1.4142136.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Analytical method</th><th>Numerical method</th></tr>
+<tr><td>Tools</td><td>Pencil, paper, rules</td><td>Computer and software</td></tr>
+<tr><td>Answer</td><td>Exact formula</td><td>Number, usually approximate</td></tr>
+<tr><td>Good for</td><td>Small, simple problems</td><td>Large, complicated, real-life problems</td></tr>
+<tr><td>Speed</td><td>Slow for big problems</td><td>Very fast, even for huge data</td></tr>
+</table></div>
+
+<h4>2.2 Why do we need it?</h4>
+<p>Textbook problems can be solved by hand. Real problems cannot. When engineers design a dam, a bridge or a power station, the equations become so long that no person, or even a team, can solve them by hand in reasonable time. A computer does millions of calculations a second and never gets tired. For this reason, numerical computing has grown into a separate area of mathematics.</p>
+<p><b>Uses:</b> designing dams, bridges and roads; weather forecasting; simulating physical events before doing them in real life; space, aeroplane and car design; finance.</p>
+
+<h3>3. Software used for numerical computing</h3>
+<p><b>General-purpose languages</b> such as C, C++, Java and Python can solve mathematical problems, but the programmer must write many things from scratch.</p>
+<p><b>Specialised numerical software</b> such as MATLAB, Octave, Scilab and Mathematica already contains a huge library of tested, ready-made mathematical functions. A problem can be solved in a few lines, so it is a good way to learn numerical methods.</p>
+
+<h3>4. Free software and open-source software</h3>
+<div class="def"><h4>Definition: Proprietary software</h4>
+<p>Software owned by a company. You usually pay a licence fee, and you cannot see or change its source code. MATLAB is an example, and its toolboxes need separate fees.</p></div>
+<div class="def"><h4>Definition: Free software</h4>
+<p>Software that can be used, studied, changed and shared without restriction. Here "free" means <i>freedom</i>, not only "no price". Most free software is also available at no cost.</p></div>
+<h4>The four freedoms</h4>
+<ol>
+<li>The freedom to run the software anywhere, for any purpose</li>
+<li>The freedom to copy it and give it to others</li>
+<li>The freedom to see its source code</li>
+<li>The freedom to modify it and share the modified version</li>
+</ol>
+<div class="def"><h4>Definition: Open-source software</h4>
+<p>Software whose source code is open to everyone. Anyone can read it, improve it and share it.</p></div>
+<div class="def"><h4>Definition: Licence</h4>
+<p>A legal document that tells users what they may and may not do with a piece of software. Scilab is released under the <b>CeCILL licence</b>, which is compatible with the GNU-GPL family of free-software licences.</p></div>
+<p>The free software movement was started by Richard Stallman in 1983, and the Free Software Foundation was set up soon after. The best-known free software is the <b>Linux</b> operating system. Others include GIMP, Apache, MySQL and Mozilla.</p>
+
+<h3>5. What is Scilab?</h3>
+<div class="def"><h4>Definition: Scilab</h4>
+<p>Scilab is a free and open-source software package for numerical computation. It provides a high-level programming language and a large library of mathematical functions for calculations, matrices, graphs, simulation and modelling.</p>
+<p>"High-level" means the language is close to ordinary mathematics and English, so it is easy to read and write.</p></div>
+<p>Scilab has tools for numerical linear algebra (matrices), finding roots of equations, integrating functions, working with polynomials, and solving ordinary and partial differential equations. It also has <b>XCOS</b>, a graphical tool for building and simulating systems by connecting blocks, like Simulink in MATLAB.</p>
+<p>Scilab shows a prompt <code>--&gt;</code> in its console window. You type a command after it and press Enter, and the result appears at once.</p>
+
+<h3>6. History of Scilab</h3>
+<div class="tbl"><table>
+<tr><th>Period</th><th>Event</th></tr>
+<tr><td>1980s</td><td><b>Blaise</b>, a control-system design software, was created at IRIA (now INRIA), France, by François Delebecque and Serge Steer. It was inspired by the MATLAB Fortran code of Cleve Moler.</td></tr>
+<tr><td>1984</td><td>Blaise became <b>Basile</b> and was sold for a few years by Simulog, INRIA's first subsidiary company.</td></tr>
+<tr><td>Early 1990s</td><td>Simulog stopped selling Basile. It was renamed <b>Scilab</b> and developed by the Scilab Group of six researchers.</td></tr>
+<tr><td>2 Jan 1994</td><td><b>Scilab 1.1</b>, the first version, was released as free, open-source software.</td></tr>
+<tr><td>1994–2002</td><td>The Scilab Group and outside developers continued the work up to version 2.7.</td></tr>
+<tr><td>2003</td><td>INRIA created the <b>Scilab Consortium</b> to support the growing number of users.</td></tr>
+<tr><td>2008</td><td>The Consortium joined the Digiteo research network.</td></tr>
+<tr><td>Later</td><td>Scilab Enterprises took charge of development and offers professional services. It joined the ESI Group in 2017.</td></tr>
+</table></div>
+<p>Today Scilab is used in space, aeronautics, automobiles, energy, defence, finance and transport.</p>
+
+<h3>7. Scilab, MATLAB and Octave</h3>
+<p>MATLAB (<i>Matrix Laboratory</i>) has been the most popular numerical software since 1984. It was created by Cleve Moler, who later co-founded MathWorks with John Little. It is very good but costly, which was a problem for students and researchers in many countries. This led to the free alternatives Octave and Scilab.</p>
+<div class="tbl"><table>
+<tr><th>Point</th><th>MATLAB</th><th>Octave</th><th>Scilab</th></tr>
+<tr><td>Cost</td><td>Paid; toolboxes extra</td><td>Free</td><td>Free</td></tr>
+<tr><td>Source code</td><td>Closed</td><td>Open</td><td>Open</td></tr>
+<tr><td>Language</td><td>MATLAB language</td><td>Very close to MATLAB; .m files run directly</td><td>Own syntax, not exactly like MATLAB</td></tr>
+<tr><td>Block simulation</td><td>Simulink</td><td>Not available</td><td>XCOS</td></tr>
+<tr><td>Comment symbol</td><td>%</td><td>% or #</td><td>//</td></tr>
+<tr><td>Prompt</td><td>&gt;&gt;</td><td>&gt;&gt;</td><td>--&gt;</td></tr>
+</table></div>
+<p>Scilab is a complete free alternative to MATLAB, but a MATLAB program may need some editing before it runs in Scilab. Scilab is good for trying out a problem quickly. For web-based work or programming hardware such as microcontrollers, Python or C may be better.</p>
+
+<h3>8. A first taste of Scilab (preview only)</h3>
+<p>These examples show how simple Scilab looks. Scilab works like a very powerful calculator:</p>
+<pre class="code">--&gt;2 + 3
+ ans  =
+
+    5.</pre>
+<p><code>ans</code> is the name Scilab gives to the answer of the last calculation. Now the square root of 2:</p>
+<pre class="code">--&gt;sqrt(2)
+ ans  =
+
+    1.4142136</pre>
+<p>The command <code>disp</code> shows a message on the screen. Text goes inside double quotation marks:</p>
+<pre class="code">--&gt;disp("Hello, Scilab!")
+ Hello, Scilab!</pre>
+<p>A line starting with <code>//</code> is a comment. Scilab ignores it. It is only a note for the reader:</p>
+<pre class="code">// This is a comment. Scilab does not run this line.</pre>
+
+<h3>9. Summary</h3>
+<ul>
+<li>A program is a list of instructions; software is a set of programs.</li>
+<li>Numerical computing means solving mathematical problems on a computer and getting numerical answers.</li>
+<li>Real problems are too big to solve by hand, so we need it.</li>
+<li>Free software gives four freedoms: run, copy, study the source code, and modify and share.</li>
+<li>Scilab is free, open-source numerical software under the CeCILL licence.</li>
+<li>Scilab began as Blaise in the 1980s at IRIA, France. Scilab 1.1 was released on 2 January 1994.</li>
+<li>MATLAB is paid, Octave is free and closest to MATLAB, and Scilab is free with its own syntax and XCOS.</li>
+</ul>
+
+<h3>10. Review questions</h3>
+<p><b>Short answer</b></p>
+<ol>
+<li>What is a computer program?</li>
+<li>What is numerical computing?</li>
+<li>Give two differences between the analytical and the numerical method.</li>
+<li>What is free software? List the four freedoms.</li>
+<li>Under which licence is Scilab distributed?</li>
+</ol>
+<p><b>Descriptive</b></p>
+<ol start="6">
+<li>Why do we need numerical computing in science and engineering?</li>
+<li>Describe the history of Scilab in brief.</li>
+<li>Compare MATLAB, Octave and Scilab.</li>
+<li>What is XCOS? Which MATLAB tool does it correspond to?</li>
+</ol>
+<p><b>Fill in the blanks</b></p>
+<ol start="10">
+<li>Scilab was first released on ______ (date).</li>
+<li>The Scilab prompt is written as ______.</li>
+<li>Comments in Scilab begin with ______.</li>
+</ol>
+<p><i>Answers:</i> 10. 2 January 1994; 11. --&gt;; 12. //</p>
+
+<p class="ref">References: Sandeep Nagar, <i>Introduction to Scilab</i> (Apress, 2017), Ch 1 §1.1–1.3; Hema Ramachandran and Achuthsankar S. Nair, <i>Scilab: A Free Software to MATLAB</i> (S. Chand, 2012), Ch 1.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>

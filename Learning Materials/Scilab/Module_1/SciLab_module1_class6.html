@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Lesson 6 | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Lesson 6 of 7</div>
+  <h2><span class="noprint">📘 </span>Matrices in Scilab</h2>
+  <p class="lead">Notes for students with no earlier knowledge of computers or coding. We learn to create and use tables of numbers step by step.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>What you will learn in this lesson</h3>
+<ul>
+<li>What a matrix is and how to describe its size</li>
+<li>How to create matrices, including the special matrices made by <code>zeros</code>, <code>ones</code> and <code>eye</code></li>
+<li>How to read, change and cut out parts of a matrix</li>
+<li>How to take the transpose and how to join matrices</li>
+<li>How to add, subtract and multiply matrices, and how element-wise operations differ from matrix multiplication</li>
+</ul>
+
+<h3>1. What is a matrix?</h3>
+<p>In the last lesson we stored a list of numbers in a vector. Many problems need a <b>table</b> of numbers instead, such as the marks of five students in three subjects. A table of numbers arranged in rows and columns is called a matrix.</p>
+<div class="def"><h4>Definition: Matrix</h4>
+<p>A matrix is a rectangular arrangement of numbers in rows and columns. The numbers in it are called its elements.</p></div>
+<div class="def"><h4>Definition: Order (size) of a matrix</h4>
+<p>If a matrix has m rows and n columns, its order is m × n (read "m by n"). The number of rows is always written first. A matrix with 3 rows and 2 columns is a 3 × 2 matrix.</p></div>
+<div class="def"><h4>Definition: Square matrix</h4>
+<p>A square matrix has the same number of rows and columns, such as a 2 × 2 or a 3 × 3 matrix.</p></div>
+<p>The element in row <b>i</b> and column <b>j</b> of a matrix A is written A(i, j). A vector is a matrix with only one row or only one column, and a single number is a 1 × 1 matrix. Scilab stores all numbers as matrices.</p>
+
+<h3>2. Creating a matrix</h3>
+<p>Write all the elements inside square brackets. Separate the elements of one row with a space or a comma, and use a <b>semicolon</b> to start the next row:</p>
+<pre class="code">--&gt;A = [1 2 3; 4 5 6; 7 8 9]
+ A  =
+
+    1.    2.    3.
+    4.    5.    6.
+    7.    8.    9.
+
+--&gt;B = [1 2; 3 4; 5 6]
+ B  =
+
+    1.    2.
+    3.    4.
+    5.    6.</pre>
+<p><code>A</code> is a 3 × 3 matrix and <code>B</code> is a 3 × 2 matrix. Every row must have the same number of elements. If not, Scilab shows an error:</p>
+<pre class="code">--&gt;C = [1 2 3; 4 5]
+ !--error 6
+Inconsistent row/column dimensions.</pre>
+<p>The colon operator can also be used to write the rows quickly. The command <code>[1:3; 4:6; 7:9]</code> gives the same matrix as <code>A</code>.</p>
+
+<h3>3. Size of a matrix</h3>
+<p>The command <code>size</code> gives the number of rows and the number of columns:</p>
+<pre class="code">--&gt;size(B)
+ ans  =
+
+    3.    2.
+
+--&gt;size(B, 1)
+ ans  =
+
+    3.
+
+--&gt;size(B, 2)
+ ans  =
+
+    2.</pre>
+<p><code>size(B)</code> gives both numbers. <code>size(B, 1)</code> gives only the number of rows and <code>size(B, 2)</code> gives only the number of columns.</p>
+
+<h3>4. Special matrices</h3>
+<div class="def"><h4>Definition: Zero matrix</h4>
+<p>A matrix in which every element is 0.</p></div>
+<div class="def"><h4>Definition: Identity matrix</h4>
+<p>A square matrix in which all the elements on the main diagonal (from the top left to the bottom right) are 1 and all other elements are 0. It plays the role of the number 1 in matrix multiplication.</p></div>
+<div class="tbl"><table>
+<tr><th>Command</th><th>Meaning</th></tr>
+<tr><td><code>zeros(m, n)</code></td><td>An m × n matrix of zeros</td></tr>
+<tr><td><code>ones(m, n)</code></td><td>An m × n matrix of ones</td></tr>
+<tr><td><code>eye(m, n)</code></td><td>An m × n matrix with ones on the diagonal and zeros elsewhere (identity matrix when m = n)</td></tr>
+</table></div>
+<pre class="code">--&gt;zeros(2, 3)
+ ans  =
+
+    0.    0.    0.
+    0.    0.    0.
+
+--&gt;ones(2, 2)
+ ans  =
+
+    1.    1.
+    1.    1.
+
+--&gt;eye(3, 3)
+ ans  =
+
+    1.    0.    0.
+    0.    1.    0.
+    0.    0.    1.</pre>
+
+<h3>5. Accessing and changing elements</h3>
+<p>Write the matrix name followed by the row number and the column number in round brackets. Counting starts from 1 and negative numbers are not allowed as indices. Let <code>A = [1 2 3; 4 5 6; 7 8 9]</code>:</p>
+<pre class="code">--&gt;A(2, 3)
+ ans  =
+
+    6.
+
+--&gt;A(2, 2) = 0;
+--&gt;A
+ A  =
+
+    1.    2.    3.
+    4.    0.    6.
+    7.    8.    9.</pre>
+<p><code>A(2, 3)</code> is the element in row 2, column 3. The command <code>A(2, 2) = 0</code> replaces the element in row 2, column 2 by 0. If we ask for a position that does not exist, such as <code>A(4, 2)</code> in a 3 × 3 matrix, Scilab shows the error "Invalid index".</p>
+<h4>Rows, columns and parts of a matrix</h4>
+<p>A colon alone means "all". It is used to take a whole row or a whole column. Let <code>A = [1 2 3; 4 5 6; 7 8 9]</code> again:</p>
+<pre class="code">--&gt;A(2, :)
+ ans  =
+
+    4.    5.    6.
+
+--&gt;A(:, 1)
+ ans  =
+
+    1.
+    4.
+    7.
+
+--&gt;A(1:2, 2:3)
+ ans  =
+
+    2.    3.
+    5.    6.</pre>
+<ul>
+<li><code>A(2, :)</code> is the whole second row.</li>
+<li><code>A(:, 1)</code> is the whole first column.</li>
+<li><code>A(1:2, 2:3)</code> is the part of A formed by rows 1 to 2 and columns 2 to 3. This is called <b>slicing</b>.</li>
+</ul>
+
+<h3>6. Joining matrices</h3>
+<p>Matrices can be placed side by side using a space or comma, or one below the other using a semicolon. Take <code>a = [1 2 3]</code> and <code>b = [4 5 6]</code>:</p>
+<pre class="code">--&gt;[a; b]
+ ans  =
+
+    1.    2.    3.
+    4.    5.    6.
+
+--&gt;[a, b]
+ ans  =
+
+    1.    2.    3.    4.    5.    6.</pre>
+<p>To join side by side, the two matrices must have the same number of rows. To join one below the other, they must have the same number of columns. Otherwise Scilab shows the error "Inconsistent row/column dimensions".</p>
+
+<h3>7. Transpose of a matrix</h3>
+<div class="def"><h4>Definition: Transpose</h4>
+<p>The transpose of a matrix is the matrix obtained by turning its rows into columns and its columns into rows. In Scilab it is written with an apostrophe <code>'</code> after the matrix name. A 3 × 2 matrix becomes a 2 × 3 matrix.</p></div>
+<pre class="code">--&gt;B = [1 2; 3 4; 5 6];
+--&gt;B'
+ ans  =
+
+    1.    3.    5.
+    2.    4.    6.</pre>
+
+<h3>8. Arithmetic on matrices</h3>
+<p>Let <code>A = [1 2; 3 4]</code> and <code>B = [5 6; 7 8]</code>.</p>
+<h4>8.1 Addition and subtraction</h4>
+<p>Two matrices can be added or subtracted only if they have the <b>same order</b>. The elements in the same position are added or subtracted:</p>
+<pre class="code">--&gt;A + B
+ ans  =
+
+    6.     8.
+    10.    12.
+
+--&gt;B - A
+ ans  =
+
+    4.    4.
+    4.    4.</pre>
+<h4>8.2 Operations with a single number</h4>
+<p>A single number adds to, subtracts from, multiplies or divides <b>every element</b>:</p>
+<pre class="code">--&gt;2 * A
+ ans  =
+
+    2.    4.
+    6.    8.</pre>
+<h4>8.3 Element-wise operations</h4>
+<p>A dot before the operator, as in <code>.*</code>, <code>./</code> and <code>.^</code>, applies the operation to each pair of elements at the same position. Both matrices must have the same order:</p>
+<pre class="code">--&gt;A .* B
+ ans  =
+
+    5.     12.
+    21.    32.
+
+--&gt;A .^ 2
+ ans  =
+
+    1.    4.
+    9.    16.</pre>
+<h4>8.4 Matrix multiplication</h4>
+<p>The sign <code>*</code> without a dot is the usual <b>matrix multiplication</b> of mathematics. It follows a row-by-column rule: each element of the answer is found by multiplying a row of the first matrix with a column of the second matrix, element by element, and adding the products.</p>
+<div class="def"><h4>Definition: Condition for matrix multiplication</h4>
+<p>An m × k matrix can be multiplied by a k × n matrix. The number of columns of the first matrix must equal the number of rows of the second matrix. The answer is an m × n matrix.</p></div>
+<pre class="code">--&gt;A * B
+ ans  =
+
+    19.    22.
+    43.    50.</pre>
+<p>Let us see how the answer is built:</p>
+<ul>
+<li>Row 1 of A × column 1 of B: 1×5 + 2×7 = 19</li>
+<li>Row 1 of A × column 2 of B: 1×6 + 2×8 = 22</li>
+<li>Row 2 of A × column 1 of B: 3×5 + 4×7 = 43</li>
+<li>Row 2 of A × column 2 of B: 3×6 + 4×8 = 50</li>
+</ul>
+<p>Matrix multiplication is <b>not commutative</b>: <code>A * B</code> and <code>B * A</code> are usually different.</p>
+<pre class="code">--&gt;B * A
+ ans  =
+
+    23.    34.
+    31.    46.</pre>
+<p>Here is an example where the orders are different. Let <code>a = [1 2; 3 4; 5 6]</code>, which is 3 × 2. Its transpose <code>a'</code> is 2 × 3. The product <code>a * a'</code> is (3 × 2)(2 × 3), so it is possible and the answer is 3 × 3:</p>
+<pre class="code">--&gt;a = [1 2; 3 4; 5 6];
+--&gt;a * a'
+ ans  =
+
+    5.     11.    17.
+    11.    25.    39.
+    17.    39.    61.</pre>
+<p>But <code>a * a</code> is (3 × 2)(3 × 2). The columns of the first (2) do not match the rows of the second (3), so Scilab shows an error.</p>
+<h4>8.5 Matrix power and element-wise power</h4>
+<p>For a square matrix, <code>A ^ 2</code> means <code>A * A</code> (matrix multiplication), but <code>A .^ 2</code> squares each element separately. They give different answers:</p>
+<pre class="code">--&gt;A ^ 2
+ ans  =
+
+    7.     10.
+    15.    22.</pre>
+<div class="tbl"><table>
+<tr><th>Operation</th><th>Matrix operation</th><th>Element-wise operation</th></tr>
+<tr><td>Multiplication</td><td><code>A * B</code></td><td><code>A .* B</code></td></tr>
+<tr><td>Division</td><td><code>A / B</code></td><td><code>A ./ B</code></td></tr>
+<tr><td>Power</td><td><code>A ^ 2</code></td><td><code>A .^ 2</code></td></tr>
+<tr><td>Order needed</td><td>Columns of A = rows of B</td><td>Same order</td></tr>
+</table></div>
+<p>For addition and subtraction there is no difference, because they are always done element by element.</p>
+
+<h3>9. A small program</h3>
+<p>A program to add and multiply two 2 × 2 matrices:</p>
+<pre class="code">// Add and multiply two matrices
+A = [1 2; 3 4];
+B = [5 6; 7 8];
+S = A + B;
+P = A * B;
+disp(S)
+disp(P)</pre>
+<p>The program displays the sum <code>[6 8; 10 12]</code> and then the product <code>[19 22; 43 50]</code>.</p>
+
+<h3>10. Summary</h3>
+<ul>
+<li>A matrix is a table of numbers. A matrix with m rows and n columns has order m × n.</li>
+<li>Elements of a row are separated by a space or comma. A semicolon starts a new row.</li>
+<li><code>size</code> gives the number of rows and columns. <code>zeros</code>, <code>ones</code> and <code>eye</code> make special matrices.</li>
+<li><code>A(i, j)</code> is the element in row i and column j. <code>A(2, :)</code> is a whole row and <code>A(:, 1)</code> is a whole column.</li>
+<li>The apostrophe <code>'</code> gives the transpose.</li>
+<li>Addition and subtraction need matrices of the same order.</li>
+<li><code>A * B</code> is matrix multiplication and needs (columns of A) = (rows of B). <code>A .* B</code> multiplies element by element.</li>
+<li><code>A * B</code> and <code>B * A</code> are usually different.</li>
+</ul>
+
+<h3>11. Review questions</h3>
+<p><b>Short answer</b></p>
+<ol>
+<li>What is a matrix? What is meant by the order of a matrix?</li>
+<li>How do you enter a 2 × 3 matrix in Scilab?</li>
+<li>What is an identity matrix? Which command creates it?</li>
+<li>What does <code>A(:, 2)</code> give?</li>
+<li>What is the transpose of a matrix?</li>
+</ol>
+<p><b>Descriptive</b></p>
+<ol start="6">
+<li>Explain how to read and change an element of a matrix.</li>
+<li>Explain the condition for adding and for multiplying two matrices.</li>
+<li>Distinguish between <code>A * B</code> and <code>A .* B</code> with an example.</li>
+<li>Show with an example that <code>A * B</code> and <code>B * A</code> need not be equal.</li>
+</ol>
+<p><b>Find the output</b></p>
+<ol start="10">
+<li><code>size([1 2 3; 4 5 6])</code></li>
+<li><code>[1 2; 3 4] + [1 1; 1 1]</code></li>
+<li><code>[1 2; 3 4] .* [2 2; 2 2]</code></li>
+<li><code>eye(2, 2)</code></li>
+<li><code>A = [1 2; 3 4]; A(2, 1)</code></li>
+</ol>
+<p><i>Answers:</i> 10. 2. 3.; 11. [2 3; 4 5]; 12. [2 4; 6 8]; 13. [1 0; 0 1]; 14. 3.</p>
+
+<p class="ref">References: Sandeep Nagar, <i>Introduction to Scilab</i> (Apress, 2017), Ch 3 §3.2–3.3; Hema Ramachandran and Achuthsankar S. Nair, <i>Scilab: A Free Software to MATLAB</i> (S. Chand, 2012), Ch 4 §4.1–4.3.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>

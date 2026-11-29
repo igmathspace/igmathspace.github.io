@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Lesson 3 | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Lesson 3 of 7</div>
+  <h2><span class="noprint">📘 </span>Variables, Constants and Arithmetic Operators</h2>
+  <p class="lead">Notes for students with no earlier knowledge of computers or coding. We learn to calculate in Scilab step by step.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>What you will learn in this lesson</h3>
+<ul>
+<li>What a variable is, how to store a value in it, and how to name it correctly</li>
+<li>How to use the arithmetic operators + − * / ^</li>
+<li>The order in which Scilab performs the operations (precedence)</li>
+<li>The predefined constants <code>%pi</code>, <code>%e</code>, <code>%i</code>, <code>%inf</code>, <code>%nan</code>, <code>%eps</code>, <code>%t</code> and <code>%f</code></li>
+<li>How to change the way numbers are displayed using <code>format</code></li>
+</ul>
+
+<h3>1. Variables</h3>
+<div class="def"><h4>Definition: Variable</h4>
+<p>A variable is a named place in the computer's memory where a value is stored. The name lets us use the value again later. Think of it as a labelled box: the label is the name and the content is the value.</p></div>
+<div class="def"><h4>Definition: Assignment</h4>
+<p>Assignment means storing a value in a variable using the equal sign <code>=</code>. The name is written on the left and the value on the right. Here <code>=</code> does not mean "equal to" as in mathematics. It means "store this value in this variable".</p></div>
+<pre class="code">--&gt;x = 7
+ x  =
+
+    7.
+
+--&gt;y = x + 3
+ y  =
+
+    10.</pre>
+<p>Scilab shows <code>7.</code> and not <code>7</code>. The dot shows that Scilab stores every number as a decimal (floating-point) number.</p>
+<p>A variable can store text as well as numbers. Text is written inside double quotation marks and is called a <b>string</b>:</p>
+<pre class="code">--&gt;message = "Hello World!"
+ message  =
+
+ Hello World!
+
+--&gt;disp(message)
+ Hello World!</pre>
+<p>A variable keeps its value until we give it a new one. The statement <code>a = a + 3</code> takes the old value of <code>a</code>, adds 3, and stores the result back in <code>a</code>:</p>
+<pre class="code">--&gt;a = 2;
+--&gt;a = a + 3;
+--&gt;a
+ a  =
+
+    5.</pre>
+<h4>Rules for naming a variable</h4>
+<ul>
+<li>The name must begin with a letter.</li>
+<li>It may contain letters, digits and the underscore sign (_). It cannot contain spaces.</li>
+<li>Names are case-sensitive: <code>Area</code> and <code>area</code> are two different variables.</li>
+<li>Do not use Scilab keywords such as <code>if</code>, <code>for</code>, <code>while</code> and <code>end</code> as names.</li>
+<li>Choose meaningful names such as <code>radius</code> or <code>total_marks</code>.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Valid names</th><th>Invalid names</th><th>Reason</th></tr>
+<tr><td><code>speed</code>, <code>x1</code>, <code>total_marks</code></td><td><code>2x</code></td><td>Starts with a digit</td></tr>
+<tr><td><code>Area</code>, <code>area</code></td><td><code>my var</code></td><td>Contains a space</td></tr>
+<tr><td><code>r_2</code></td><td><code>total-marks</code></td><td>The sign - is the minus operator</td></tr>
+<tr><td><code>radius</code></td><td><code>for</code></td><td>Keyword of Scilab</td></tr>
+</table></div>
+
+<h3>2. Arithmetic operators</h3>
+<div class="def"><h4>Definition: Operator and operand</h4>
+<p>An operator is a symbol that tells the computer to perform an operation. The values on which the operator acts are called operands. In <code>2 + 3</code>, the sign + is the operator and 2 and 3 are the operands.</p></div>
+<div class="def"><h4>Definition: Expression</h4>
+<p>An expression is a combination of numbers, variables and operators that Scilab can calculate to get a value. For example, <code>2*x + 5</code>.</p></div>
+<div class="tbl"><table>
+<tr><th>Operation</th><th>Symbol</th><th>Example</th><th>Result</th></tr>
+<tr><td>Addition</td><td><code>+</code></td><td><code>2 + 4.2</code></td><td>6.2</td></tr>
+<tr><td>Subtraction</td><td><code>-</code></td><td><code>2 - 4.2</code></td><td>-2.2</td></tr>
+<tr><td>Multiplication</td><td><code>*</code></td><td><code>2 * 4.2</code></td><td>8.4</td></tr>
+<tr><td>Division</td><td><code>/</code></td><td><code>2 / 4.2</code></td><td>0.4761905</td></tr>
+<tr><td>Power (exponent)</td><td><code>^</code></td><td><code>2 ^ 4</code></td><td>16</td></tr>
+</table></div>
+<pre class="code">--&gt;2 + 4.2
+ ans  =
+
+    6.2
+
+--&gt;2 * 4.2
+ ans  =
+
+    8.4
+
+--&gt;2 / 4.2
+ ans  =
+
+    0.4761905
+
+--&gt;2 ^ 4
+ ans  =
+
+    16.</pre>
+<p>Remember that the multiplication sign cannot be left out. We must write <code>2*a</code>. If we write <code>2a</code>, Scilab shows an error message.</p>
+
+<h3>3. Order of operations (precedence)</h3>
+<div class="def"><h4>Definition: Operator precedence</h4>
+<p>Precedence is the order in which Scilab performs the operations when an expression has more than one operator. Operators with higher precedence are done first.</p></div>
+<div class="tbl"><table>
+<tr><th>Order</th><th>Operation</th></tr>
+<tr><td>1st</td><td>Brackets ( ). Inner brackets are solved first</td></tr>
+<tr><td>2nd</td><td>Power <code>^</code></td></tr>
+<tr><td>3rd</td><td>Multiplication <code>*</code> and division <code>/</code></td></tr>
+<tr><td>4th</td><td>Addition <code>+</code> and subtraction <code>-</code></td></tr>
+</table></div>
+<p>Operators at the same level are worked out from left to right. For example, <code>10 - 4 - 3</code> is <code>(10 - 4) - 3 = 3</code>. This is the familiar BODMAS rule.</p>
+<pre class="code">--&gt;2 + 3 * 4
+ ans  =
+
+    14.
+
+--&gt;(2 + 3) * 4
+ ans  =
+
+    20.
+
+--&gt;2 ^ 3 * 2
+ ans  =
+
+    16.
+
+--&gt;2 ^ (3 * 2)
+ ans  =
+
+    64.</pre>
+<p>In the first command, multiplication is done before addition, so the answer is 2 + 12 = 14. Brackets change the order, as the second command shows. Brackets have an immediate effect on the result:</p>
+<pre class="code">--&gt;(2^2) / 3
+ ans  =
+
+    1.3333333
+
+--&gt;2 ^ (2/3)
+ ans  =
+
+    1.5874011</pre>
+<p><b>Good practice:</b> when a statement is long, use brackets to make the order clear. Extra brackets do no harm.</p>
+
+<h3>4. Predefined constants</h3>
+<div class="def"><h4>Definition: Constant</h4>
+<p>A constant is a fixed value that never changes. Scientific work often needs numbers such as π and e, so Scilab keeps them ready. Each predefined constant begins with the percent sign <b>%</b>.</p></div>
+<div class="tbl"><table>
+<tr><th>Constant</th><th>Meaning</th><th>Scilab shows</th></tr>
+<tr><td><code>%pi</code></td><td>The number π</td><td>3.1415927</td></tr>
+<tr><td><code>%e</code></td><td>Euler's number e</td><td>2.7182818</td></tr>
+<tr><td><code>%i</code></td><td>The imaginary number i = √(−1)</td><td>i</td></tr>
+<tr><td><code>%inf</code></td><td>Infinity (∞)</td><td>Inf</td></tr>
+<tr><td><code>%nan</code></td><td>Not a Number: the result of an undefined operation such as Inf/Inf</td><td>Nan</td></tr>
+<tr><td><code>%eps</code></td><td>The smallest difference Scilab can tell between two numbers (2<sup>−52</sup>)</td><td>2.220D-16</td></tr>
+<tr><td><code>%t</code></td><td>Boolean true</td><td>T</td></tr>
+<tr><td><code>%f</code></td><td>Boolean false</td><td>F</td></tr>
+</table></div>
+<pre class="code">--&gt;%pi
+ ans  =
+
+    3.1415927
+
+--&gt;2 * %pi
+ ans  =
+
+    6.2831853
+
+--&gt;%e ^ 2
+ ans  =
+
+    7.3890561</pre>
+<p>Constants with the % sign are protected. The command <code>clear</code> does not delete them.</p>
+<p>A small program using a variable, a constant and a comment, to find the area of a circle:</p>
+<pre class="code">// Area of a circle
+r = 5;
+area = %pi * r^2;
+disp(area)</pre>
+<p>The program displays <code>78.539816</code>.</p>
+
+<h3>5. Display format of numbers</h3>
+<div class="def"><h4>Definition: Format</h4>
+<p>The <code>format</code> command decides how many digits Scilab shows and in which style numbers are displayed. It changes only the display. The stored value is not changed.</p></div>
+<div class="def"><h4>Definition: Scientific notation</h4>
+<p>Scientific notation writes a number as a decimal part multiplied by a power of ten. Scilab writes it with the letter D. So <code>4.762D-01</code> means 4.762 × 10<sup>−01</sup> = 0.4762.</p></div>
+<ul>
+<li><code>format("v")</code>: variable format. Scilab chooses the normal or the scientific style that suits each number. This is the default.</li>
+<li><code>format("e")</code>: all numbers are displayed in scientific notation.</li>
+<li><code>format("v", n)</code> or <code>format("e", n)</code>: also sets the width, that is, the number of characters used to show the number. The default width is 10.</li>
+</ul>
+<pre class="code">--&gt;format("e")
+--&gt;2/4.2
+ ans  =
+
+    4.762D-01
+
+--&gt;format("v")
+--&gt;2/4.2
+ ans  =
+
+    0.4761905
+
+--&gt;format("v", 20)
+--&gt;2/4.2
+ ans  =
+
+    0.4761904761904762</pre>
+<p>Showing more digits does not make the answer more accurate. Scilab always stores the value with the same precision. Only the display changes.</p>
+
+<h3>6. Summary</h3>
+<ul>
+<li>A variable stores a value under a name. The sign <code>=</code> assigns a value. A name starts with a letter and is case-sensitive.</li>
+<li>Scilab stores numbers as decimal numbers, so 7 is displayed as <code>7.</code></li>
+<li>The arithmetic operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and <code>^</code>. The multiplication sign can never be left out.</li>
+<li>Order of operations: brackets, then power, then multiplication and division, then addition and subtraction. Equal levels go from left to right.</li>
+<li>Predefined constants start with %: <code>%pi</code>, <code>%e</code>, <code>%i</code>, <code>%inf</code>, <code>%nan</code>, <code>%eps</code>, <code>%t</code>, <code>%f</code>.</li>
+<li><code>format</code> changes only how numbers are displayed, not their stored value.</li>
+</ul>
+
+<h3>7. Review questions</h3>
+<p><b>Short answer</b></p>
+<ol>
+<li>What is a variable?</li>
+<li>What does the sign <code>=</code> do in Scilab?</li>
+<li>Write any three rules for naming a variable.</li>
+<li>What is operator precedence?</li>
+<li>What is <code>%eps</code>?</li>
+</ol>
+<p><b>Descriptive</b></p>
+<ol start="6">
+<li>List the arithmetic operators of Scilab with an example for each.</li>
+<li>Explain the order in which Scilab evaluates <code>2 + 3 * 4</code> and <code>(2 + 3) * 4</code>.</li>
+<li>Explain the predefined constants of Scilab.</li>
+<li>Explain the use of the <code>format</code> command with examples.</li>
+</ol>
+<p><b>Find the output</b></p>
+<ol start="10">
+<li><code>10 - 4 - 3</code></li>
+<li><code>2 ^ 3 * 2</code></li>
+<li><code>a = 4; a = a * 2 + 1</code></li>
+</ol>
+<p><i>Answers:</i> 10. 3; 11. 16; 12. 9</p>
+
+<p class="ref">References: Sandeep Nagar, <i>Introduction to Scilab</i> (Apress, 2017), Ch 2 §2.3–2.9; Hema Ramachandran and Achuthsankar S. Nair, <i>Scilab: A Free Software to MATLAB</i> (S. Chand, 2012), Ch 2 §2.4–2.5.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>

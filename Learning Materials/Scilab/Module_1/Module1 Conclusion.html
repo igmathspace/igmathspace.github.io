@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Module I Question Bank | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Concluding Class</div>
+  <h2><span class="noprint">📘 </span>Question Bank and Practical Record Questions</h2>
+  <p class="lead">Possible questions for the end-semester written examination and the practical record book of Module I.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>About this concluding class</h3>
+<p>This class collects the questions that can be asked from Module I in the end-semester written examination, grouped by type, followed by the practical questions for the record book. The mark for each type depends on the question paper pattern of the university, so adjust as needed. All answers can be found in the notes of the seven classes of Module I.</p>
+
+<h3>Part A: Written examination</h3>
+<h4>1. Short answer questions</h4>
+<ol>
+<li>What is Scilab?</li>
+<li>What is numerical computing?</li>
+<li>Name two software packages that are alternatives to Scilab.</li>
+<li>What is meant by free and open-source software?</li>
+<li>In which year was the first version of Scilab released?</li>
+<li>What is XCOS?</li>
+<li>What is the Scilab command prompt?</li>
+<li>Name the main parts of the Scilab window.</li>
+<li>What is SciNotes? What is the extension of a Scilab script file?</li>
+<li>What are the uses of the commands <code>clc</code> and <code>clear</code>?</li>
+<li>What is a variable? Write any two rules for naming a variable.</li>
+<li>What is the use of a semicolon at the end of a command?</li>
+<li>What is <code>ans</code> in Scilab?</li>
+<li>What is the use of <code>//</code> in a Scilab program?</li>
+<li>State the order in which operators are evaluated in an expression.</li>
+<li>What are <code>%pi</code>, <code>%e</code> and <code>%eps</code>?</li>
+<li>What is the use of the <code>format</code> command?</li>
+<li>Distinguish between <code>=</code> and <code>==</code>.</li>
+<li>List the relational operators of Scilab.</li>
+<li>Name the logical operators of Scilab.</li>
+<li>Distinguish between <code>floor</code> and <code>ceil</code>.</li>
+<li>In which unit do <code>sin</code> and <code>sind</code> take the angle?</li>
+<li>How do you create a column vector in Scilab?</li>
+<li>What is the colon operator? What does <code>1:2:9</code> give?</li>
+<li>What does <code>linspace(0, 1, 5)</code> give?</li>
+<li>What is the use of the <code>size</code> command?</li>
+<li>What does the command <code>eye(3, 3)</code> create?</li>
+<li>What is the transpose of a matrix? How is it written in Scilab?</li>
+<li>What is a singular matrix?</li>
+<li>Distinguish between <code>*</code> and <code>.*</code>.</li>
+</ol>
+
+<h4>2. Long answer (paragraph) questions</h4>
+<ol>
+<li>Explain the need for numerical computing and the main features of Scilab.</li>
+<li>Compare Scilab, MATLAB and Octave.</li>
+<li>Explain how Scilab is installed and started. Describe the parts of the Scilab window.</li>
+<li>Explain the console and the command prompt. Explain the commands <code>ver</code>, <code>help</code>, <code>clc</code> and <code>clear</code>.</li>
+<li>Explain variables and the assignment statement. State the rules for naming variables.</li>
+<li>Explain the arithmetic operators and the order of precedence with examples.</li>
+<li>Explain the predefined constants of Scilab.</li>
+<li>Explain the <code>format</code> command with examples.</li>
+<li>Explain the relational and logical operators with a truth table.</li>
+<li>Explain the rounding functions <code>round</code>, <code>floor</code>, <code>ceil</code> and <code>fix</code> with examples.</li>
+<li>Explain the trigonometric functions of Scilab for angles in radians and in degrees. How do you change degrees to radians?</li>
+<li>Explain the different ways of creating a vector in Scilab.</li>
+<li>Explain how to read, change and slice the elements of a vector and of a matrix.</li>
+<li>Explain element-wise operations on vectors and matrices. Distinguish them from matrix multiplication.</li>
+<li>Explain the steps to write and run a program in SciNotes.</li>
+<li>Explain the commands <code>det</code> and <code>inv</code> with examples.</li>
+</ol>
+
+<h4>3. Essay questions</h4>
+<ol>
+<li>Describe Scilab as a tool for numerical computation. Include its history, its features, the meaning of free and open-source software, and a comparison with MATLAB and Octave.</li>
+<li>Describe the Scilab environment, from installation to running a first program. Explain the console, SciNotes, the variable browser and the commands used to manage a session.</li>
+<li>Explain the arithmetic, relational and logical operators of Scilab with the order of precedence, the predefined constants and the format of display. Give examples.</li>
+<li>Explain the mathematical and trigonometric functions of Scilab with examples. Include the use of radians and degrees.</li>
+<li>Explain vectors in Scilab. Include how to create them, how to access their elements, the arithmetic and element-wise operations on them, and the common functions on vectors.</li>
+<li>Explain matrices in Scilab. Include creation, special matrices, accessing elements, transpose, arithmetic, matrix multiplication, determinant and inverse.</li>
+</ol>
+
+<h4>4. Programming questions (write the Scilab code)</h4>
+<ol>
+<li>Write a Scilab program to find the area and the circumference of a circle of radius 7.</li>
+<li>Write a program to find the roots of the equation x² − 3x + 2 = 0 using the quadratic formula.</li>
+<li>Write a program to find the sum and the average of the numbers 12, 18, 25, 30 and 40.</li>
+<li>Write the commands to create the matrices A = [1 2; 3 4] and B = [5 6; 7 8], and find A + B, A × B and the transpose of A.</li>
+<li>Write the commands to find the determinant and the inverse of the matrix [4 7; 2 6].</li>
+<li>Write a program to convert a temperature of 37 °C into Fahrenheit.</li>
+</ol>
+
+<h3>Part B: Practical record book</h3>
+<p>The syllabus requires at least 12 practical problems in the semester, and the first three belong to this module. The list below gives 14 questions for Module I. Practicals 1 to 3 are the ones named in the syllabus. The record book can also include more practicals from the later modules.</p>
+<h4>Format of each practical in the record book</h4>
+<div class="tbl"><table>
+<tr><th>Heading</th><th>What to write</th></tr>
+<tr><td>Experiment number and date</td><td>For example, Practical 4, with the date of the lab session</td></tr>
+<tr><td>Title</td><td>The name of the practical</td></tr>
+<tr><td>Aim</td><td>One sentence on what the program does</td></tr>
+<tr><td>Software</td><td>Scilab, with the version used</td></tr>
+<tr><td>Program</td><td>The complete code, with comments</td></tr>
+<tr><td>Output</td><td>The output copied from the console, or a screenshot</td></tr>
+<tr><td>Result</td><td>One sentence stating that the program was executed and the output obtained</td></tr>
+</table></div>
+
+<h4>Practicals named in the syllabus</h4>
+<div class="tbl"><table>
+<tr><th>No.</th><th>Practical</th><th>What to do</th></tr>
+<tr><td>1</td><td>Basic arithmetic and variable assignment</td><td>Store two numbers in variables and find their sum, difference, product, quotient and power</td></tr>
+<tr><td>2</td><td>Creating vectors and matrices</td><td>Create row and column vectors and a 3 × 3 matrix. Find the size and the transpose</td></tr>
+<tr><td>3</td><td>Area of a circle</td><td>Find the area of a circle from its radius using <code>%pi</code></td></tr>
+</table></div>
+
+<h4>Additional practical questions for Module I</h4>
+<p><b>Practical 4: Temperature conversion.</b> Aim: to convert degrees Celsius to degrees Fahrenheit.</p>
+<pre class="code">// Celsius to Fahrenheit
+c = 37;
+f = c * 9 / 5 + 32;
+disp("Fahrenheit = " + string(f))</pre>
+<p><b>Output:</b> Fahrenheit = 98.6</p>
+
+<p><b>Practical 5: Simple interest.</b> Aim: to find the simple interest on a sum of money.</p>
+<pre class="code">// Simple interest = p * r * t / 100
+p = 5000; r = 8; t = 3;
+si = p * r * t / 100;
+disp("Simple interest = " + string(si))</pre>
+<p><b>Output:</b> Simple interest = 1200</p>
+
+<p><b>Practical 6: Table of trigonometric values.</b> Aim: to find the sine and cosine of some standard angles given in degrees.</p>
+<pre class="code">// sine and cosine of standard angles
+x = [0 30 45 60 90];
+disp(sind(x))
+disp(cosd(x))</pre>
+<p><b>Output:</b> the sines 0, 0.5, 0.7071068, 0.8660254, 1 and the cosines 1, 0.8660254, 0.7071068, 0.5, 0.</p>
+
+<p><b>Practical 7: Rounding functions.</b> Aim: to compare <code>round</code>, <code>floor</code>, <code>ceil</code> and <code>fix</code>.</p>
+<pre class="code">// rounding functions
+x = [2.3 -2.3 2.5 -2.5];
+disp(round(x))
+disp(floor(x))
+disp(ceil(x))
+disp(fix(x))</pre>
+<p><b>Output:</b> round: 2, -2, 3, -3; floor: 2, -3, 2, -3; ceil: 3, -2, 3, -2; fix: 2, -2, 2, -2.</p>
+
+<p><b>Practical 8: Relational and logical operators.</b> Aim: to check conditions using relational and logical operators.</p>
+<pre class="code">// relational and logical operators
+a = 15; b = 20;
+disp((a &gt; 10) &amp; (b &gt; 10))
+disp((a &gt; 18) | (b &gt; 18))
+disp(~(a == b))</pre>
+<p><b>Output:</b> T, T and T.</p>
+
+<p><b>Practical 9: Statistics of a vector.</b> Aim: to find the sum, the average, the largest and the smallest of the elements of a vector.</p>
+<pre class="code">// sum, average, maximum and minimum
+v = [2 4 6 8 10];
+disp("Sum = " + string(sum(v)))
+disp("Average = " + string(sum(v) / length(v)))
+disp("Largest = " + string(max(v)))
+disp("Smallest = " + string(min(v)))
+disp(v .^ 2)</pre>
+<p><b>Output:</b> Sum = 30, Average = 6, Largest = 10, Smallest = 2, and the squares 4, 16, 36, 64, 100.</p>
+
+<p><b>Practical 10: Generating vectors.</b> Aim: to generate vectors using the colon operator and <code>linspace</code>.</p>
+<pre class="code">// colon operator and linspace
+x = 0:2:10;
+y = linspace(0, 1, 5);
+disp(x)
+disp(y)</pre>
+<p><b>Output:</b> x = 0, 2, 4, 6, 8, 10 and y = 0, 0.25, 0.5, 0.75, 1.</p>
+
+<p><b>Practical 11: Operations on 3 × 3 matrices.</b> Aim: to find the sum, difference, product, element-wise product and transpose of two matrices.</p>
+<pre class="code">// matrix operations
+A = [1 2 3; 4 5 6; 7 8 9];
+B = [9 8 7; 6 5 4; 3 2 1];
+disp(A + B)
+disp(A - B)
+disp(A * B)
+disp(A .* B)
+disp(A')</pre>
+<p><b>Output:</b> A + B has every element equal to 10. A * B is [30 24 18; 84 69 54; 138 114 90] and A .* B is [9 16 21; 24 25 24; 21 16 9].</p>
+
+<p><b>Practical 12: Determinant and inverse.</b> Aim: to find the determinant and the inverse of a square matrix and to check the inverse.</p>
+<pre class="code">// determinant and inverse
+A = [4 7; 2 6];
+d = det(A);
+B = inv(A);
+disp(d)
+disp(B)
+disp(A * B)</pre>
+<p><b>Output:</b> the determinant is 10, the inverse is [0.6 -0.7; -0.2 0.4], and A * B is the identity matrix [1 0; 0 1] (tiny rounding errors may appear).</p>
+
+<p><b>Practical 13: Volume of a sphere.</b> Aim: to find the volume of a sphere from its radius.</p>
+<pre class="code">// volume of a sphere = (4/3) pi r^3
+r = 3;
+v = (4 / 3) * %pi * r ^ 3;
+disp("Volume = " + string(v))</pre>
+<p><b>Output:</b> Volume = 113.09734</p>
+
+<p><b>Practical 14: Roots of a quadratic equation.</b> Aim: to find the roots of x² − 3x + 2 = 0.</p>
+<pre class="code">// roots of a x^2 + b x + c = 0
+a = 1; b = -3; c = 2;
+d = b ^ 2 - 4 * a * c;
+x1 = (-b + sqrt(d)) / (2 * a);
+x2 = (-b - sqrt(d)) / (2 * a);
+disp("Roots: " + string(x1) + " and " + string(x2))</pre>
+<p><b>Output:</b> Roots: 2 and 1</p>
+
+<h4>More ideas for lab practice</h4>
+<ol>
+<li>Find the value of the expression (3 + 4 × 2²) ÷ 5 using brackets and without brackets, and compare the answers.</li>
+<li>Display the value of <code>%pi</code> using <code>format</code> with different widths.</li>
+<li>Check the identity sin²θ + cos²θ = 1 for three different angles.</li>
+<li>Create a 4 × 4 matrix and display its second row, third column and the lower right 2 × 2 part.</li>
+<li>Find the trace and the rank of a 3 × 3 matrix.</li>
+</ol>
+
+<p class="ref">Note: the outputs shown above were worked out from the programs. Run every program in Scilab and copy your own output into the record book.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>

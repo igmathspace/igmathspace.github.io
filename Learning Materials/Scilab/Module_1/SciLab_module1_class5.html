@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Lesson 5 | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Lesson 5 of 7</div>
+  <h2><span class="noprint">📘 </span>Vectors in Scilab</h2>
+  <p class="lead">Notes for students with no earlier knowledge of computers or coding. We learn to create and use lists of numbers step by step.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>What you will learn in this lesson</h3>
+<ul>
+<li>What a vector is, and the difference between a row vector and a column vector</li>
+<li>How to create vectors using square brackets, the colon operator and <code>linspace</code></li>
+<li>How to find the size of a vector and how to read or change one element of it</li>
+<li>How to do arithmetic on vectors, including element-wise operations</li>
+<li>How to use functions such as <code>length</code>, <code>sum</code>, <code>max</code> and <code>min</code></li>
+</ul>
+
+<h3>1. What is a vector?</h3>
+<p>So far we have stored one number in one variable, like <code>x = 7</code>. But in real problems we deal with many numbers together, such as the marks of 50 students or the temperatures of 30 days. Writing 50 separate variables is not practical. Scilab solves this by letting one variable store a whole list of numbers.</p>
+<div class="def"><h4>Definition: Scalar</h4>
+<p>A scalar is a single number, such as 7 or 3.5.</p></div>
+<div class="def"><h4>Definition: Vector</h4>
+<p>A vector is an ordered list of numbers stored under one variable name. The numbers are called the <b>elements</b> of the vector.</p></div>
+<div class="def"><h4>Definition: Row vector and column vector</h4>
+<p>A <b>row vector</b> has its elements written in one row, like [1 2 3]. A <b>column vector</b> has its elements written in one column, one below the other.</p></div>
+<div class="def"><h4>Definition: Index</h4>
+<p>The index (or position number) of an element tells its place in the vector. In Scilab, counting starts from 1. The first element has index 1, the second has index 2, and so on.</p></div>
+<p>Scilab stores everything as a matrix (a table of numbers with rows and columns). A vector is a matrix with only one row or only one column, and a scalar is a matrix with one row and one column.</p>
+
+<h3>2. Creating vectors</h3>
+<h4>2.1 Row vector</h4>
+<p>Write the elements inside square brackets <code>[ ]</code>. Separate the elements with a space or a comma:</p>
+<pre class="code">--&gt;a = [1 2 3 4 5]
+ a  =
+
+    1.    2.    3.    4.    5.
+
+--&gt;b = [1, 2, 3, 4, 5]
+ b  =
+
+    1.    2.    3.    4.    5.</pre>
+<p>Both commands give the same vector.</p>
+<h4>2.2 Column vector</h4>
+<p>Separate the elements with a semicolon <code>;</code>. The semicolon inside the brackets starts a new row:</p>
+<pre class="code">--&gt;c = [1; 2; 3]
+ c  =
+
+    1.
+    2.
+    3.</pre>
+<h4>2.3 Transpose</h4>
+<p>The transpose operator <code>'</code> (apostrophe) changes a row vector into a column vector and a column vector into a row vector:</p>
+<pre class="code">--&gt;a = [1 2 3];
+--&gt;a'
+ ans  =
+
+    1.
+    2.
+    3.</pre>
+<h4>2.4 Size and length</h4>
+<div class="def"><h4>Definition: Size of a vector</h4>
+<p>The size tells the number of rows and the number of columns, in that order. A row vector with 5 elements has size 1 × 5. A column vector with 3 elements has size 3 × 1.</p></div>
+<pre class="code">--&gt;a = [1 2 3 4 5];
+--&gt;size(a)
+ ans  =
+
+    1.    5.
+
+--&gt;length(a)
+ ans  =
+
+    5.</pre>
+<p><code>size(a)</code> gives the number of rows and columns. <code>length(a)</code> gives the total number of elements.</p>
+
+<h3>3. Generating vectors automatically</h3>
+<h4>3.1 The colon operator</h4>
+<p>Typing a long list is slow. The colon operator generates a list of equally spaced numbers. Its form is <code>start:step:stop</code>. If the step is left out, it is taken as 1.</p>
+<pre class="code">--&gt;1:5
+ ans  =
+
+    1.    2.    3.    4.    5.
+
+--&gt;1:2:10
+ ans  =
+
+    1.    3.    5.    7.    9.
+
+--&gt;10:-2:0
+ ans  =
+
+    10.    8.    6.    4.    2.    0.</pre>
+<p>In <code>1:2:10</code>, the numbers start at 1 and increase by 2 until the next number would cross 10. So the last element is 9. A negative step counts downward, as in <code>10:-2:0</code>.</p>
+<h4>3.2 The linspace command</h4>
+<div class="def"><h4>Definition: linspace</h4>
+<p><code>linspace(start, stop, n)</code> creates a row vector of <b>n</b> equally spaced numbers from <b>start</b> to <b>stop</b>, including both end values.</p></div>
+<pre class="code">--&gt;linspace(1, 2, 5)
+ ans  =
+
+    1.    1.25    1.5    1.75    2.</pre>
+<p>Use the colon operator when you know the <b>step</b>. Use <code>linspace</code> when you know how many numbers you want. Both are widely used to make the x-values for graphs.</p>
+<h4>3.3 Vectors of zeros and ones</h4>
+<pre class="code">--&gt;zeros(1, 3)
+ ans  =
+
+    0.    0.    0.
+
+--&gt;ones(1, 3)
+ ans  =
+
+    1.    1.    1.</pre>
+<p>The two numbers inside the brackets are the number of rows and the number of columns.</p>
+
+<h3>4. Accessing and changing elements</h3>
+<p>To read one element, write the vector name followed by the index in round brackets. Let us take <code>a = [10 20 30 40 50]</code>:</p>
+<pre class="code">--&gt;a = [10 20 30 40 50];
+--&gt;a(1)
+ ans  =
+
+    10.
+
+--&gt;a(3)
+ ans  =
+
+    30.
+
+--&gt;a(2:4)
+ ans  =
+
+    20.    30.    40.
+
+--&gt;a($)
+ ans  =
+
+    50.</pre>
+<ul>
+<li><code>a(3)</code> is the third element.</li>
+<li><code>a(2:4)</code> gives the elements from the 2nd to the 4th position.</li>
+<li><code>a($)</code> gives the last element. The dollar sign <code>$</code> stands for the last index.</li>
+</ul>
+<p>To change an element, assign a new value to that position:</p>
+<pre class="code">--&gt;a(2) = 25;
+--&gt;a
+ a  =
+
+    10.    25.    30.    40.    50.</pre>
+<p>Only the 2nd element is changed. The other elements remain the same. If we ask for an index that does not exist, such as <code>a(7)</code> for a vector with 5 elements, Scilab shows an error message.</p>
+
+<h3>5. Operations on vectors</h3>
+<h4>5.1 Operations with a scalar</h4>
+<p>When we add, subtract, multiply or divide a vector by a single number, the operation is done on <b>every element</b>:</p>
+<pre class="code">--&gt;a = [1 2 3];
+--&gt;a + 10
+ ans  =
+
+    11.    12.    13.
+
+--&gt;2 * a
+ ans  =
+
+    2.    4.    6.</pre>
+<h4>5.2 Addition and subtraction of two vectors</h4>
+<p>Two vectors can be added or subtracted only if they have the <b>same size</b>. The operation is done element by element, that is, the first with the first, the second with the second, and so on:</p>
+<pre class="code">--&gt;a = [1 2 3]; b = [4 5 6];
+--&gt;a + b
+ ans  =
+
+    5.    7.    9.
+
+--&gt;b - a
+ ans  =
+
+    3.    3.    3.</pre>
+<h4>5.3 Element-wise multiplication, division and power</h4>
+<div class="def"><h4>Definition: Element-wise operation</h4>
+<p>An element-wise operation is an operation done separately on each pair of elements at the same position. In Scilab we write a <b>dot</b> before the operator to ask for it: <code>.*</code>, <code>./</code> and <code>.^</code>.</p></div>
+<pre class="code">--&gt;a .* b
+ ans  =
+
+    4.    10.    18.
+
+--&gt;b ./ a
+ ans  =
+
+    4.    2.5    2.
+
+--&gt;a .^ 2
+ ans  =
+
+    1.    4.    9.</pre>
+<p><b>Important:</b> the sign <code>*</code> without a dot is <b>matrix multiplication</b>, which has its own rules. Two row vectors of the same size cannot be multiplied that way, so <code>a * b</code> gives an error. When you want to multiply the elements one by one, always use <code>.*</code>. In the same way, use <code>.^</code> to square every element.</p>
+<h4>5.4 Multiplying a row vector by a column vector</h4>
+<p>A row vector times a column vector of the same length gives a single number. It is the sum of the products of the matching elements:</p>
+<pre class="code">--&gt;a * b'
+ ans  =
+
+    32.</pre>
+<p>Here <code>b'</code> is the column vector made from <code>b</code>. The answer is 1×4 + 2×5 + 3×6 = 32.</p>
+<h4>5.5 Functions of a vector</h4>
+<p>The mathematical functions we learnt earlier work on every element of a vector at once:</p>
+<pre class="code">--&gt;sqrt([4 9 16])
+ ans  =
+
+    2.    3.    4.</pre>
+
+<h3>6. Useful functions on vectors</h3>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Meaning</th><th>Example with v = [4 9 2 7]</th></tr>
+<tr><td><code>length(v)</code></td><td>Number of elements</td><td>4</td></tr>
+<tr><td><code>sum(v)</code></td><td>Sum of all elements</td><td>22</td></tr>
+<tr><td><code>prod(v)</code></td><td>Product of all elements</td><td>504</td></tr>
+<tr><td><code>max(v)</code></td><td>Largest element</td><td>9</td></tr>
+<tr><td><code>min(v)</code></td><td>Smallest element</td><td>2</td></tr>
+</table></div>
+<pre class="code">--&gt;v = [4 9 2 7];
+--&gt;sum(v)
+ ans  =
+
+    22.
+
+--&gt;max(v)
+ ans  =
+
+    9.</pre>
+
+<h3>7. Comparing the elements of a vector</h3>
+<p>The relational and logical operators also work element by element. The answer is a vector of T and F values, one for each element:</p>
+<pre class="code">--&gt;x = [2 3 7 8];
+--&gt;x &gt; 3
+ ans  =
+
+  F F T T
+
+--&gt;x == 7
+ ans  =
+
+  F F T F
+
+--&gt;(x &gt; 2) &amp; (x &lt; 8)
+ ans  =
+
+  F T T F</pre>
+
+<h3>8. A small program</h3>
+<p>A program to find the total and the average of the marks of four tests:</p>
+<pre class="code">// Total and average of marks
+marks = [60 75 80 90];
+total = sum(marks);
+average = total / length(marks);
+disp(total)
+disp(average)</pre>
+<p>The program displays <code>305.</code> and <code>76.25</code>.</p>
+
+<h3>9. Summary</h3>
+<ul>
+<li>A vector is a list of numbers stored under one name. A scalar is a single number.</li>
+<li>A row vector is written <code>[1 2 3]</code> and a column vector is written <code>[1; 2; 3]</code>. The apostrophe <code>'</code> transposes a vector.</li>
+<li><code>size</code> gives the rows and columns. <code>length</code> gives the number of elements.</li>
+<li><code>start:step:stop</code> and <code>linspace(start, stop, n)</code> generate equally spaced numbers.</li>
+<li>Indexing starts at 1. <code>a(3)</code> is the third element, <code>a(2:4)</code> is a range and <code>a($)</code> is the last element.</li>
+<li>Two vectors must have the same size to be added or subtracted.</li>
+<li>Use <code>.*</code>, <code>./</code> and <code>.^</code> for element-wise operations.</li>
+<li><code>sum</code>, <code>prod</code>, <code>max</code> and <code>min</code> work on a whole vector.</li>
+</ul>
+
+<h3>10. Review questions</h3>
+<p><b>Short answer</b></p>
+<ol>
+<li>What is a vector? Distinguish between a row vector and a column vector.</li>
+<li>How do you write a column vector in Scilab?</li>
+<li>What is the difference between <code>size</code> and <code>length</code>?</li>
+<li>What does <code>a($)</code> give?</li>
+<li>Why do we write a dot before the operator in <code>.*</code>?</li>
+</ol>
+<p><b>Descriptive</b></p>
+<ol start="6">
+<li>Explain the colon operator with examples.</li>
+<li>Explain how <code>linspace</code> differs from the colon operator.</li>
+<li>Explain how to read and change an element of a vector.</li>
+<li>Explain the arithmetic operations on two vectors, with examples.</li>
+</ol>
+<p><b>Find the output</b></p>
+<ol start="10">
+<li><code>3:3:15</code></li>
+<li><code>a = [5 10 15 20]; a(2:3)</code></li>
+<li><code>[2 4 6] .* [1 2 3]</code></li>
+<li><code>sum([1 2 3 4 5])</code></li>
+<li><code>[1 5 9] &gt; 4</code></li>
+</ol>
+<p><i>Answers:</i> 10. 3. 6. 9. 12. 15.; 11. 10. 15.; 12. 2. 8. 18.; 13. 15.; 14. F T T</p>
+
+<p class="ref">References: Sandeep Nagar, <i>Introduction to Scilab</i> (Apress, 2017), Ch 3 §3.2–3.5; Hema Ramachandran and Achuthsankar S. Nair, <i>Scilab: A Free Software to MATLAB</i> (S. Chand, 2012), Ch 3 §3.2–3.4.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>

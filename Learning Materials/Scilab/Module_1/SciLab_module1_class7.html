@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Scilab Lesson 7 | Department of Mathematics — NAM College</title>
+<style>
+:root{--brown:#4a3a24;--brown-deep:#33271a;--gold:#a9751f;--paper:#f4ecd8;--ink:#2e261a;--muted:#6b5b45;--card:#fffaf0;--line:#dfd0b0;--tan1:#ecdcbc;--tan2:#d6c196}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Georgia','Cambria',serif;background:var(--paper);color:var(--ink)}
+header.site-header{background:linear-gradient(135deg,var(--tan1),var(--tan2));color:var(--brown-deep);box-shadow:0 2px 10px rgba(74,58,36,.2)}
+.brand-strip{max-width:1100px;margin:0 auto;padding:18px 24px 10px;display:flex;align-items:center;gap:14px}
+.brand-strip .mark{font-size:28px;background:rgba(169,117,31,.15);border:1px solid rgba(169,117,31,.5);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.brand-strip .titles h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+.brand-strip .titles p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:'Trebuchet MS',sans-serif}
+nav.site-nav{border-top:1px solid rgba(74,58,36,.18);background:rgba(74,58,36,.07)}
+nav.site-nav ul{max-width:1100px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:2px;padding:0 12px}
+nav.site-nav a{display:inline-block;padding:12px 16px;color:var(--brown);text-decoration:none;font-family:'Trebuchet MS',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+nav.site-nav a:hover{background:rgba(74,58,36,.08);border-bottom-color:var(--gold)}
+nav.site-nav a.current{border-bottom-color:var(--gold);color:var(--brown-deep);background:rgba(74,58,36,.08)}
+.hero{padding:40px 0 26px}
+.hero .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.hero h2{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--brown-deep)}
+.hero p.lead{margin:0;max-width:660px;font-family:'Trebuchet MS',sans-serif;color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+article.notes{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 34px;box-shadow:0 1px 3px rgba(74,58,36,.08);line-height:1.75;font-size:16px}
+article h3{font-size:22px;color:var(--brown-deep);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+article h3:first-child{margin-top:0}
+article h4{font-size:17px;color:var(--brown);margin:22px 0 6px}
+article p{margin:8px 0}
+article ul,article ol{margin:8px 0 8px 22px;padding:0}
+article li{margin:4px 0}
+.def{background:#f3e6c4;border-left:5px solid #8a6d1e;border-radius:4px;padding:12px 18px;margin:16px 0}
+.def h4{margin:0 0 4px;font-family:'Trebuchet MS',sans-serif;font-size:15px;color:#6b4f12}
+.def p{margin:4px 0}
+pre.code{background:#fbf0cc;border:1px solid #e3cf8f;border-left:5px solid var(--gold);border-radius:4px;padding:14px 18px;margin:14px 0;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.5;color:#3b2a10}
+code{background:#f1e4c0;padding:1px 6px;border-radius:3px;font-family:Consolas,'Courier New',monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:14px}
+th{background:var(--tan2);color:var(--brown-deep);text-align:left}
+th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#faf3e0}
+.ref{margin-top:22px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+footer{background:var(--tan2);color:var(--brown);text-align:center;padding:24px 20px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+footer strong{color:var(--brown-deep)}
+@media(max-width:720px){article.notes{padding:22px 18px}.hero h2{font-size:27px}}
+.frame{display:none}
+table.pw,table.pw>thead>tr>td,table.pw>tbody>tr>td,table.pw>tfoot>tr>td{border:0;padding:0;background:none;font:inherit;width:100%}
+table.pw{border-collapse:collapse}
+.sp{height:0}
+.pdf-btn{margin-top:18px;background:var(--brown);color:#fff;border:0;border-radius:5px;padding:10px 20px;font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .18s}
+.pdf-btn:hover{background:var(--gold)}
+.hint{margin-left:12px;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--muted)}
+.pfoot{display:none}
+@page{size:A4;margin:1cm}
+@media print{
+*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{font-size:11pt}
+header.site-header,footer,.noprint{display:none!important}
+main{padding:0;max-width:none}
+.frame{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:5px double #000}
+.sp{height:.7cm}
+.hero{padding:.3cm .8cm .2cm;text-align:center;border-bottom:1px solid #000;margin:0 .8cm}
+.hero .eyebrow{letter-spacing:1px;font-size:10pt}
+.hero h2{font-size:22pt;margin:4px 0}
+.hero p.lead{margin:0 auto;max-width:none;font-size:10.5pt}
+article.notes{border:0;border-radius:0;padding:.4cm .8cm 0;font-size:11pt;line-height:1.55}
+article h3{border-bottom:1px solid #000;break-after:avoid;font-size:15pt;margin:20px 0 8px}
+article h4{break-after:avoid}
+.def{border:1px solid #000;border-left:4px solid #000;border-radius:0;break-inside:avoid}
+pre.code{border:1px solid #000;border-radius:0;break-inside:avoid;white-space:pre-wrap}
+code{border:0;padding:0}
+.tbl{overflow:visible}
+table{font-size:10pt}
+th,td{border:1px solid #000;padding:5px 8px}
+th{font-weight:700}
+tr{break-inside:avoid}
+.sp-b{height:1.4cm}
+.pfoot{display:block;position:fixed;left:.5cm;right:.5cm;bottom:.25cm;text-align:center;font-size:9.5pt;border-top:1px solid #000;padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/Learning%20Materials/Studentzone/studentzone.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+<div class="frame"></div>
+<div class="pfoot">© <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy</div>
+<table class="pw"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<section class="hero">
+  <div class="eyebrow">KU6SECMAT301: SciLab · Module I · Lesson 7 of 7</div>
+  <h2><span class="noprint">📘 </span>Determinant, Inverse, Practicals and Revision</h2>
+  <p class="lead">Notes for students with no earlier knowledge of computers or coding. We finish Module I with matrix commands, practical programs and revision.</p>
+  <button class="pdf-btn noprint" onclick="window.print()">📄 Save as PDF</button><span class="hint noprint">In the print window, choose “Save as PDF”.</span>
+</section>
+<article class="notes">
+
+<h3>What you will learn in this lesson</h3>
+<ul>
+<li>What the determinant of a square matrix is and how to find it with <code>det</code></li>
+<li>What the inverse of a matrix is and how to find it with <code>inv</code></li>
+<li>How to run three complete practical programs on arithmetic, vectors and matrices, and the area of a circle</li>
+<li>A quick revision of everything in Module I, with practice problems</li>
+</ul>
+
+<h3>1. Determinant of a matrix</h3>
+<div class="def"><h4>Definition: Determinant</h4>
+<p>The determinant is a single number calculated from a <b>square</b> matrix. It tells us important things about the matrix. In particular, a matrix whose determinant is zero has no inverse.</p></div>
+<p>For a 2 × 2 matrix with rows (a b) and (c d), the determinant is <b>ad − bc</b>. In Scilab we use the command <code>det</code>:</p>
+<pre class="code">--&gt;A = [4 7; 2 6];
+--&gt;det(A)
+ ans  =
+
+    10.</pre>
+<p>Check by hand: 4×6 − 7×2 = 24 − 14 = 10. The same command works for a 3 × 3 matrix and larger square matrices. For <code>[1 2 3; 0 4 5; 1 0 6]</code>, <code>det</code> gives 22.</p>
+<div class="def"><h4>Definition: Singular matrix</h4>
+<p>A square matrix whose determinant is zero is called a singular matrix. A singular matrix has no inverse.</p></div>
+<p><b>A note on accuracy:</b> the matrix <code>[1 2 3; 4 5 6; 7 8 9]</code> is singular, and its determinant is exactly 0. But the computer works with rounded numbers, so Scilab shows a very small number instead:</p>
+<pre class="code">--&gt;det([1 2 3; 4 5 6; 7 8 9])
+ ans  =
+
+  - 9.0D-16</pre>
+<p>The number <code>-9.0D-16</code> means −9.0 × 10<sup>−16</sup>, which is practically zero. When a determinant comes out as such a tiny number, treat it as zero.</p>
+
+<h3>2. Inverse of a matrix</h3>
+<div class="def"><h4>Definition: Inverse of a matrix</h4>
+<p>The inverse of a square matrix A is the matrix A<sup>−1</sup> such that A × A<sup>−1</sup> = I and A<sup>−1</sup> × A = I, where I is the identity matrix. It plays the role of the reciprocal of a number. Only a square matrix with a non-zero determinant has an inverse.</p></div>
+<pre class="code">--&gt;A = [4 7; 2 6];
+--&gt;B = inv(A)
+ B  =
+
+    0.6  - 0.7
+  - 0.2    0.4</pre>
+<p>We can check the answer by multiplying A and its inverse. The result should be the identity matrix:</p>
+<pre class="code">--&gt;A * B
+ ans  =
+
+    1.    0.
+    0.    1.</pre>
+<p>Because of rounding, Scilab sometimes shows tiny numbers such as <code>1.110D-16</code> in place of the zeros. The command <code>clean(A * B)</code> rounds such tiny values to zero. For a matrix that is not square, the command <code>pinv</code> gives a pseudo-inverse.</p>
+<h4>Other useful matrix commands</h4>
+<div class="tbl"><table>
+<tr><th>Command</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+<tr><td><code>det(A)</code></td><td>Determinant</td><td><code>det([1 2; 3 4])</code></td><td>-2</td></tr>
+<tr><td><code>inv(A)</code></td><td>Inverse</td><td><code>inv([2 0; 0 2])</code></td><td>[0.5 0; 0 0.5]</td></tr>
+<tr><td><code>trace(A)</code></td><td>Sum of the diagonal elements</td><td><code>trace([1 2 3; 2 4 6; 3 6 9])</code></td><td>14</td></tr>
+<tr><td><code>rank(A)</code></td><td>Number of independent rows or columns</td><td><code>rank(eye(3, 3))</code></td><td>3</td></tr>
+</table></div>
+
+<h3>3. Practical programs</h3>
+<p><b>How to run a program:</b> open SciNotes, type the program, save it with the extension <code>.sce</code> (for example <code>practical1.sce</code>), and click the Execute (run) button. The result appears in the console. Write the program and its output in your record.</p>
+
+<h4>Practical 1: Basic arithmetic and variable assignment</h4>
+<p><b>Aim:</b> to perform basic arithmetic operations using variables.</p>
+<pre class="code">// Practical 1: Basic arithmetic and variable assignment
+a = 12;
+b = 5;
+s = a + b;
+d = a - b;
+p = a * b;
+q = a / b;
+pw = a ^ 2;
+disp("Sum = " + string(s))
+disp("Difference = " + string(d))
+disp("Product = " + string(p))
+disp("Quotient = " + string(q))
+disp("Square of a = " + string(pw))</pre>
+<p><b>Output:</b></p>
+<pre class="code"> Sum = 17
+ Difference = 7
+ Product = 60
+ Quotient = 2.4
+ Square of a = 144</pre>
+<p>The function <code>string</code> changes a number into text, so that it can be joined to a message with the sign <code>+</code>.</p>
+
+<h4>Practical 2: Creating vectors and matrices</h4>
+<p><b>Aim:</b> to create row vectors, column vectors and matrices, and to find the size and transpose of a matrix.</p>
+<pre class="code">// Practical 2: Creating vectors and matrices
+r = [1 2 3 4 5];
+c = [1; 2; 3];
+M = [1 2 3; 4 5 6; 7 8 9];
+disp("Row vector:")
+disp(r)
+disp("Column vector:")
+disp(c)
+disp("Matrix M:")
+disp(M)
+disp("Size of M:")
+disp(size(M))
+disp("Transpose of M:")
+disp(M')
+disp("Square of each element of r:")
+disp(r .^ 2)</pre>
+<p><b>Output:</b> the program displays the row vector 1 2 3 4 5, the column vector 1 2 3 (one below the other), the 3 × 3 matrix M, the size 3 3, the transpose of M (rows 1 4 7, 2 5 8 and 3 6 9) and the squares 1 4 9 16 25.</p>
+
+<h4>Practical 3: Area of a circle</h4>
+<p><b>Aim:</b> to calculate the area of a circle of a given radius.</p>
+<pre class="code">// Practical 3: Area of a circle
+r = 5;                  // radius
+area = %pi * r^2;       // area = pi r^2
+disp("Radius = " + string(r))
+disp("Area = " + string(area))</pre>
+<p><b>Output:</b></p>
+<pre class="code"> Radius = 5
+ Area = 78.539816</pre>
+<p>Change the value of <code>r</code> and run the program again to find the area of other circles. Scilab may show a few more or fewer digits, depending on the display format.</p>
+
+<h3>4. Revision of Module I</h3>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Scilab and its environment</td><td>Free, open-source numerical software. The prompt is <code>--&gt;</code>. Console, SciNotes, variable browser, file browser and command history. Commands: <code>ver</code>, <code>help</code>, <code>clc</code>, <code>clear</code>, <code>exec</code>. A comment begins with <code>//</code>. Script files end with <code>.sce</code>.</td></tr>
+<tr><td>Variables</td><td><code>=</code> stores a value. A name starts with a letter and is case-sensitive. A semicolon hides the output. <code>ans</code> holds the last answer.</td></tr>
+<tr><td>Arithmetic operators</td><td><code>+  -  *  /  ^</code>. Order: brackets, power, then * and /, then + and -.</td></tr>
+<tr><td>Constants</td><td><code>%pi</code>, <code>%e</code>, <code>%i</code>, <code>%inf</code>, <code>%nan</code>, <code>%eps</code>, <code>%t</code>, <code>%f</code>. <code>format</code> changes only the display.</td></tr>
+<tr><td>Relational and logical</td><td><code>&lt;  &lt;=  &gt;  &gt;=  ==  ~=</code> give T or F. <code>&amp;</code> AND, <code>|</code> OR, <code>~</code> NOT.</td></tr>
+<tr><td>Functions</td><td><code>abs</code>, <code>sqrt</code>, <code>exp</code>, <code>log</code>, <code>log10</code>, <code>log2</code>, <code>modulo</code>, <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>fix</code>. Trigonometry: <code>sin</code>, <code>cos</code>, <code>tan</code> use radians. <code>sind</code>, <code>cosd</code>, <code>tand</code> use degrees.</td></tr>
+<tr><td>Vectors</td><td><code>[1 2 3]</code> row, <code>[1; 2; 3]</code> column. <code>start:step:stop</code>, <code>linspace</code>. Indexing starts at 1. <code>.*  ./  .^</code> work element by element. <code>sum</code>, <code>prod</code>, <code>max</code>, <code>min</code>, <code>length</code>.</td></tr>
+<tr><td>Matrices</td><td><code>[1 2; 3 4]</code>. <code>size</code>, <code>zeros</code>, <code>ones</code>, <code>eye</code>. <code>A(i, j)</code>, <code>A(2, :)</code>, <code>A(:, 1)</code>. Transpose <code>'</code>. <code>*</code> is matrix multiplication and <code>.*</code> is element-wise. <code>det</code>, <code>inv</code>.</td></tr>
+</table></div>
+
+<h3>5. Practice problems</h3>
+<p>Find the output of each command. Check your answers in Scilab.</p>
+<ol>
+<li><code>3 + 4 * 2 ^ 2</code></li>
+<li><code>sqrt(144) + abs(-5)</code></li>
+<li><code>a = 4; b = 7; (a &lt; b) &amp; (b &lt; 10)</code></li>
+<li><code>0:5:20</code></li>
+<li><code>v = [3 6 9 12]; sum(v) / length(v)</code></li>
+<li><code>A = [1 2; 3 4]; det(A)</code></li>
+<li><code>inv([2 0; 0 2])</code></li>
+<li>Write a command to find sin 60° using degrees.</li>
+<li><code>A = [1 2; 3 4]; A'</code></li>
+<li><code>size(zeros(3, 4))</code></li>
+</ol>
+<p><i>Answers:</i> 1. 19; 2. 17; 3. T; 4. 0 5 10 15 20; 5. 7.5; 6. -2; 7. [0.5 0; 0 0.5]; 8. <code>sind(60)</code> gives 0.8660254; 9. [1 3; 2 4]; 10. 3 4</p>
+
+<h3>6. Review questions</h3>
+<ol>
+<li>What is the determinant of a matrix? Which command finds it?</li>
+<li>What is a singular matrix? Does it have an inverse?</li>
+<li>Define the inverse of a matrix. How do you check that <code>inv(A)</code> is correct?</li>
+<li>Why does Scilab sometimes show a very small number such as <code>-9.0D-16</code> instead of 0?</li>
+<li>Write a Scilab program to find the area of a circle of radius 7.</li>
+<li>Write a program to create a 3 × 3 matrix and display its size and transpose.</li>
+</ol>
+
+<p class="ref">References: Sandeep Nagar, <i>Introduction to Scilab</i> (Apress, 2017), Ch 3 §3.3.3–3.3.6; Hema Ramachandran and Achuthsankar S. Nair, <i>Scilab: A Free Software to MATLAB</i> (S. Chand, 2012), Ch 4.</p>
+
+</article>
+</td></tr></tbody></table>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>
