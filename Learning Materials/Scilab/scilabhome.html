@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SciLab | KU6SECMAT301 — IG Math Space</title>
+<style>
+  :root{
+    --navy:#ad1457;
+    --navy-deep:#880e4f;
+    --gold:#e91e63;
+    --paper:#fdf0f5;
+    --ink:#1c2733;
+    --muted:#5b6a7a;
+    --card:#ffffff;
+    --line:#f3c4d8;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Georgia','Cambria',serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+
+  header.site-header{
+    background:linear-gradient(135deg,var(--navy-deep),var(--navy));
+    color:#fff;
+    padding:0;
+    box-shadow:0 2px 10px rgba(136,14,79,0.25);
+  }
+
+  .brand-strip{
+    max-width:1100px;
+    margin:0 auto;
+    padding:18px 24px 10px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-strip .mark{
+    font-size:28px;
+    background:rgba(233,30,99,0.15);
+    border:1px solid rgba(233,30,99,0.5);
+    width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:10px;
+  }
+  .brand-strip .titles h1{
+    margin:0;
+    font-size:19px;
+    letter-spacing:0.5px;
+    font-weight:700;
+  }
+  .brand-strip .titles p{
+    margin:2px 0 0;
+    font-size:12.5px;
+    color:#fce4ec;
+    font-family:'Trebuchet MS',sans-serif;
+  }
+
+  nav.site-nav{
+    border-top:1px solid rgba(255,255,255,0.12);
+    background:rgba(0,0,0,0.15);
+  }
+  nav.site-nav ul{
+    max-width:1100px;
+    margin:0 auto;
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px;
+    padding:0 12px;
+  }
+  nav.site-nav a{
+    display:inline-block;
+    padding:12px 16px;
+    color:#e8ecf1;
+    text-decoration:none;
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:0.3px;
+    border-bottom:3px solid transparent;
+    transition:background 0.2s, border-color 0.2s;
+  }
+  nav.site-nav a:hover{
+    background:rgba(255,255,255,0.06);
+    border-bottom-color:var(--gold);
+  }
+  nav.site-nav a.current{
+    border-bottom-color:var(--gold);
+    color:#fff;
+    background:rgba(255,255,255,0.06);
+  }
+
+  .hero{
+    max-width:1100px;
+    margin:0 auto;
+    padding:46px 24px 40px;
+  }
+  .hero .eyebrow{
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .hero h2{
+    margin:0 0 10px;
+    font-size:34px;
+    line-height:1.2;
+  }
+  .hero p.lead{
+    margin:0;
+    max-width:640px;
+    font-family:'Trebuchet MS',sans-serif;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.6;
+  }
+
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 60px;
+  }
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  @media (max-width:720px){
+    .card-grid{grid-template-columns:1fr;}
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px 22px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    box-shadow:0 1px 3px rgba(173,20,87,0.06);
+    transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(173,20,87,0.12);
+    border-color:var(--gold);
+  }
+  .card .tag{
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#ad1457;
+    background:#fce4ec;
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    width:fit-content;
+    font-weight:700;
+  }
+  .card h3{
+    margin:0;
+    font-size:18px;
+    line-height:1.35;
+    color:#880e4f;
+  }
+  .card p.desc{
+    margin:0;
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.55;
+  }
+  .card .btn{
+    margin-top:auto;
+    align-self:flex-start;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--navy);
+    color:#fff;
+    text-decoration:none;
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    padding:10px 18px;
+    border-radius:5px;
+    transition:background 0.18s ease;
+  }
+  .card .btn:hover{
+    background:var(--gold);
+    color:#880e4f;
+  }
+
+  .card .btn-row{
+    margin-top:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .card .btn-row .btn{margin-top:0;}
+
+  .note{
+    margin-top:34px;
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    background:#fbf9f2;
+    border:1px dashed var(--line);
+    border-radius:6px;
+    padding:14px 18px;
+  }
+
+  footer{
+    background:var(--navy-deep);
+    color:#fce4ec;
+    text-align:center;
+    padding:24px 20px;
+    font-family:'Trebuchet MS',sans-serif;
+    font-size:12.5px;
+  }
+  footer strong{color:#fff;}
+
+  .page-title{ max-width:1100px; margin:0 auto; padding:40px 24px 10px; }
+  .page-title .eyebrow{ font-family:'Trebuchet MS',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:8px; }
+  .page-title h2{ margin:0 0 8px; font-size:32px; color:#880e4f; }
+  .page-title p.lead{ margin:0; font-family:'Trebuchet MS',sans-serif; color:var(--muted); font-size:15px; }
+  .sec{ max-width:1100px; margin:0 auto; padding:18px 24px 6px; }
+  .sec-title{ font-family:'Trebuchet MS',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#ad1457; font-weight:700; border-bottom:2px solid var(--line); padding-bottom:8px; margin-bottom:18px; }
+  .card-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:22px; }
+  .card{ height:210px; background:linear-gradient(180deg,#ffffff 0%,#fdf0f5 100%); border:1px solid var(--line); border-bottom:4px solid #ad1457; border-radius:10px; padding:20px 18px; display:flex; flex-direction:column; gap:10px; box-shadow:0 2px 0 #f0a6c4, 0 8px 16px rgba(173,20,87,0.18), inset 0 1px 0 #ffffff; transition:transform 0.18s ease, box-shadow 0.18s ease; }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 2px 0 #f0a6c4, 0 14px 26px rgba(173,20,87,0.25), inset 0 1px 0 #ffffff; }
+  .card h3{ margin:0; font-size:17px; color:#880e4f; line-height:1.3; }
+  .card p.desc{ margin:0; flex:1; font-family:'Trebuchet MS',sans-serif; font-size:13px; color:var(--muted); line-height:1.5; }
+  .card .btn{ align-self:flex-start; margin-top:auto; }
+  .card .btn-row{ margin-top:auto; display:flex; flex-wrap:wrap; gap:8px; }
+  .card .btn-row .btn{ margin-top:0; }
+  main{ padding-bottom:50px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-strip">
+    <div class="mark">🏛️</div>
+    <div class="titles">
+      <h1>IG MATH SPACE</h1>
+      <p>Department of Mathematics · NAM College Kallikkandy</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <ul>
+      <li><a href="https://igmathspace.github.io/index.html">HOME</a></li>
+      <li><a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a></li>
+      <li><a href="https://igmathspace.github.io/research.html">RESEARCH</a></li>
+      <li><a href="https://igmathspace.github.io/students.html">STUDENT</a></li>
+      <li><a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a></li>
+      <li><a href="https://igmathspace.github.io/IGCOLLEGESPACE/" class="current">🏛️ OFFICIAL</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+<main>
+  <div class="page-title">
+    <div class="eyebrow">KU6SECMAT301 · Skill Enhancement Course</div>
+    <h2>SciLab</h2>
+    <p class="lead">Course resources for SciLab: syllabus, text books, module materials, assignments, tests, and practical details.</p>
+  </div>
+
+  <section class="sec">
+    <div class="sec-title">Course Overview &amp; Books</div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Course</span>
+        <h3>Syllabus</h3>
+        <p class="desc">Course syllabus, outcomes, and module details for KU6SECMAT301.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabsyllabus.html" target="_blank" rel="noopener">📘 Open Syllabus</a>
+      </div>
+      <div class="card">
+        <span class="tag">Reference</span>
+        <h3>Text Books</h3>
+        <p class="desc">Recommended SciLab text books for the course.</p>
+        <div class="btn-row"><a class="btn" href="Learning%20Materials/Scilab/scilabtext_book_1.html" target="_blank" rel="noopener">📕 Text Book 1</a><a class="btn" href="Learning%20Materials/Scilab/scilabtext_book_2.html" target="_blank" rel="noopener">📕 Text Book 2</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Modules</div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Module I</span>
+        <h3>Module 1</h3>
+        <p class="desc">SciLab introduction and basic commands.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabmodule_1.html" target="_blank" rel="noopener">📂 Open Module I</a>
+      </div>
+      <div class="card">
+        <span class="tag">Module II</span>
+        <h3>Module 2</h3>
+        <p class="desc">Matrices, vectors, and arithmetic operations.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabmodule_2.html" target="_blank" rel="noopener">📂 Open Module II</a>
+      </div>
+      <div class="card">
+        <span class="tag">Module III</span>
+        <h3>Module 3</h3>
+        <p class="desc">Programming, functions, and control structures.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabmodule_3.html" target="_blank" rel="noopener">📂 Open Module III</a>
+      </div>
+      <div class="card">
+        <span class="tag">Module IV</span>
+        <h3>Module 4</h3>
+        <p class="desc">Plotting, graphs, and numerical methods.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabmodule_4.html" target="_blank" rel="noopener">📂 Open Module IV</a>
+      </div>
+      <div class="card">
+        <span class="tag">Teacher Specific</span>
+        <h3>Module 5 (Teacher Specific)</h3>
+        <p class="desc">Teacher specific module materials.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabmodule_5_teacher_specific.html" target="_blank" rel="noopener">📂 Open Module V</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Assessment &amp; Practicals</div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Assessment</span>
+        <h3>Assignment</h3>
+        <p class="desc">Assignments for SciLab practice.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabassignment.html" target="_blank" rel="noopener">📝 Open Assignment</a>
+      </div>
+      <div class="card">
+        <span class="tag">Assessment</span>
+        <h3>Online Test</h3>
+        <p class="desc">Online test for the course.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabonline_test.html" target="_blank" rel="noopener">💻 Start Online Test</a>
+      </div>
+      <div class="card">
+        <span class="tag">Practical</span>
+        <h3>Practical Programmes Codes</h3>
+        <p class="desc">SciLab programme codes for the practical sessions.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabpractical_programmes_codes.html" target="_blank" rel="noopener">💻 Open Programme Codes</a>
+      </div>
+      <div class="card">
+        <span class="tag">Practical</span>
+        <h3>Practical Exam</h3>
+        <p class="desc">Practical exam questions and details.</p>
+        <a class="btn" href="Learning%20Materials/Scilab/scilabpractical_exam.html" target="_blank" rel="noopener">🧪 Open Practical Exam</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <strong>Gafoor I</strong>, Assistant Professor, Department of Mathematics, NAM College Kallikkandy
+</footer>
+
+</body>
+</html>
