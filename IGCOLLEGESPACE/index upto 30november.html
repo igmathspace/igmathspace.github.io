@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ Official Space | NAM College & Maths Dept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFF6D9;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER & BANNER COMBINED ===== */
+        header {
+            background-color: #6BA3D4;
+            padding: 0.8rem 1.5rem;
+            border-bottom: 2px solid #5285BB;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #6BA3D4;
+            padding: 0.6rem 1.5rem 0.8rem;
+            border-bottom: 2px solid #5285BB;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-title {
+            display: none;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 0.6rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* ===== BANNER - BELOW NAV, CENTERED ===== */
+        .banner-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 0.3rem 0 0;
+        }
+
+        .banner-image {
+            width: 14cm;
+            height: 3cm;
+            display: block;
+            object-fit: contain;
+            background-color: transparent;
+        }
+
+        .naac-stamp {
+            display: none;
+        }
+
+        /* ===== COLLEGE IMAGE ===== */
+        .college-image-section {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            justify-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background-color: #FFF6D9;
+        }
+
+        .college-image {
+            width: 100%;
+            max-width: 380px;
+            height: 220px;
+            display: block;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* ===== "MY SPACE @ NAMC" HEADING ===== */
+        .my-space-heading {
+            text-align: center;
+            color: #000000;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            margin: 0.5rem auto 0.5rem;
+        }
+
+        /* ===== MISSION & VISION SECTION ===== */
+        .mission-vision {
+            position: relative;
+            max-width: 350px;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .mv-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-left: 4px solid #6BA3D4;
+            padding: 1.2rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .mv-card:hover {
+            box-shadow: 0 8px 20px rgba(107, 163, 212, 0.2);
+            border-left-color: #5285BB;
+        }
+
+        .mv-card:hover .scroll-text {
+            animation-play-state: paused;
+        }
+
+        .mv-card h3 {
+            flex-shrink: 0;
+        }
+
+        .scroll-container {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .scroll-text {
+            position: absolute;
+            width: 100%;
+            animation: scrollUp 10s linear infinite;
+        }
+
+        @keyframes scrollUp {
+            0%   { transform: translateY(100%); }
+            100% { transform: translateY(-100%); }
+        }
+
+        .mv-card h3 {
+            color: #C41E3A;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.4px;
+            font-weight: 700;
+            background-color: #D9F2D9;
+            padding: 0.4rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .mv-card p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 0.85rem;
+            text-align: justify;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            letter-spacing: 0.3px;
+            word-spacing: 1px;
+        }
+
+        /* Scrollbar styling */
+        .mv-card::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .mv-card::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .mv-card::-webkit-scrollbar-thumb {
+            background: #6BA3D4;
+            border-radius: 3px;
+        }
+
+        .mv-card::-webkit-scrollbar-thumb:hover {
+            background: #5285BB;
+        }
+
+        /* ===== BUTTONS SECTION ===== */
+        .buttons-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            justify-items: center;
+        }
+
+        .btn {
+            background: linear-gradient(180deg, #7BB8E8 0%, #4A82B8 40%, #3A6A9E 100%);
+            color: white;
+            padding: 1rem 2.8rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 #2A4E7A, 0 8px 12px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+            min-width: 200px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: linear-gradient(180deg, #8BCAF5 0%, #5A92C8 40%, #4A7AAE 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #2A4E7A, 0 10px 16px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #2A4E7A, 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ===== EXTERNAL LINKS SECTION ===== */
+        .links-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+        }
+
+        .links-title {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #C41E3A;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .links-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .link-card {
+            background: white;
+            border: 2px solid #E8E0D6;
+            border-radius: 6px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .link-card:hover {
+            border-color: #6BA3D4;
+            box-shadow: 0 6px 14px rgba(107, 163, 212, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .link-card h4 {
+            color: #C41E3A;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .link-card p {
+            color: #666;
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .link-card a {
+            display: inline-block;
+            background: #6BA3D4;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .link-card a:hover {
+            background: #5285BB;
+            transform: scale(1.05);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #6BA3D4;
+            border-top: 2px solid #5285BB;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: white;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .college-image-section { gap: 0.8rem; padding: 0.8rem 1.2rem; }
+            .college-image { max-width: 320px; height: 190px; }
+            .mission-vision { max-width: 280px; }
+            .mv-card { height: 190px; padding: 1rem; }
+            .mv-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+            .mv-card p { font-size: 0.75rem; line-height: 1.4; }
+            .header-content { gap: 0.4rem; }
+            nav { gap: 0.4rem; }
+            nav a { font-size: 0.7rem; padding: 0.3rem 0.5rem; }
+            .banner-image { width: 12cm; height: 2.6cm; object-fit: contain; }
+            .my-space-heading { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .college-image-section { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+            .college-image { max-width: 100%; width: 60%; height: 200px; margin: 0 auto; }
+            .mission-vision { max-width: 100%; width: 85%; margin: 0 auto; }
+            .mv-card { height: 200px; padding: 1rem; }
+            .mv-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+            .mv-card p { font-size: 0.75rem; line-height: 1.4; }
+            nav { flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+            nav a { font-size: 0.65rem; padding: 0.3rem 0.4rem; }
+            .banner-image { width: 10cm; height: 2.2cm; object-fit: contain; }
+            .buttons-container { grid-template-columns: 1fr; }
+            .btn { min-width: 100%; }
+            .my-space-heading { font-size: 1.3rem; }
+        }
+
+        @media (max-width: 480px) {
+            .college-image-section { grid-template-columns: 1fr; gap: 0.8rem; padding: 0.8rem; }
+            .college-image { max-width: 100%; width: 75%; height: 170px; margin: 0 auto; }
+            .mission-vision { max-width: 100%; width: 90%; margin: 0 auto; }
+            .mv-card { height: 170px; padding: 0.8rem; }
+            .mv-card h3 { font-size: 0.9rem; margin-bottom: 0.4rem; }
+            .mv-card p { font-size: 0.7rem; line-height: 1.3; }
+            nav { gap: 0.3rem; flex-wrap: wrap; justify-content: center; }
+            nav a { font-size: 0.6rem; padding: 0.2rem 0.3rem; }
+            .banner-image { width: 7cm; height: 1.5cm; object-fit: contain; }
+            .links-container { grid-template-columns: 1fr; }
+            .my-space-heading { font-size: 1.1rem; }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER WITH BANNER ===== -->
+    <header>
+        <div class="header-content">
+            <div class="header-title">🏛️ IG MATH SPACE</div>
+            <nav>
+                <a href="https://igmathspace.github.io/index.html">HOME</a>
+                <a href="https://igmathspace.github.io/lessons.html">CLASSROOM</a>
+                <a href="https://igmathspace.github.io/research.html">RESEARCH</a>
+                <a href="https://igmathspace.github.io/students.html">STUDENT</a>
+                <a href="https://igmathspace.github.io/IGBOOKSPACE/">📚 BOOK</a>
+                <a href="https://igmathspace.github.io/IGCOLLEGESPACE/">🏛️ OFFICIAL</a>
+            </nav>
+            <section class="banner-section">
+                <img src="image1.png" alt="NAM College Banner" class="banner-image">
+            </section>
+        </div>
+    </header>
+
+    <!-- ===== COLLEGE IMAGE WITH MISSION & VISION ON SIDES ===== -->
+    <section class="college-image-section">
+        <!-- ===== MISSION (LEFT) ===== -->
+        <section class="mission-vision">
+            <div class="mv-card">
+                <h3>📋 Mission</h3>
+                <div class="scroll-container">
+                    <div class="scroll-text">
+                        <p>
+                            To provide high-quality education and foster intellectual excellence, empowering students with knowledge, skills, and values necessary to become responsible citizens and contributing members of society. We are committed to promoting academic rigor, research-driven learning, and holistic development.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COLLEGE IMAGE (CENTER) ===== -->
+        <img src="image2.jpg" alt="NAM College Building" class="college-image">
+
+        <!-- ===== VISION (RIGHT) ===== -->
+        <section class="mission-vision">
+            <div class="mv-card">
+                <h3>🎯 Vision</h3>
+                <div class="scroll-container">
+                    <div class="scroll-text">
+                        <p>
+                            To be a premier institution of higher learning recognized for academic excellence, innovative research, and social responsibility. We envision NAM College as a beacon of quality education that nurtures global leaders and professionals equipped to address contemporary challenges with wisdom and integrity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== MY SPACE HEADING ===== -->
+    <h2 class="my-space-heading">My Space @ NAMC</h2>
+
+    <!-- ===== BUTTONS ===== -->
+    <section class="buttons-section">
+        <div class="buttons-container">
+            <a class="btn" href="https://igmathspace.github.io/IGCOLLEGESPACE/MATHS%20DEPT/index.html">Department Space </a>
+            <a class="btn" href="https://igmathspace.github.io/IGCOLLEGESPACE/NAMC/FYUGP/fyugp.html">FYUGP </a>
+            <button class="btn" onclick="alert('Admission Portal - Coming Soon!')">Admission</button>
+            <a class="btn" href="./NAMC/TIME TABLE/2026-27/index.html">Time Table </a>
+        </div>
+    </section>
+
+    <!-- ===== EXTERNAL LINKS ===== -->
+    <section class="links-section">
+        <h2 class="links-title">📚 Useful Links</h2>
+        <div class="links-container">
+            <div class="link-card">
+                <h4>NAM College Kallikkandy</h4>
+                <p>Official website of NAM College with admissions, programs, and college news</p>
+                <a href="https://www.namcollege.ac.in/" target="_blank">Visit Official Site</a>
+            </div>
+            <div class="link-card">
+                <h4>Kannur University</h4>
+                <p>Academic authority offering degree programs, affiliations, and examination schedules</p>
+                <a href="https://www.kannuruniversity.ac.in/en/" target="_blank">Visit University</a>
+            </div>
+            <div class="link-card">
+                <h4>Higher Education, Kerala</h4>
+                <p>State portal for higher education policies, schemes, and academic updates</p>
+                <a href="https://highereducation.kerala.gov.in/" target="_blank">Visit Portal</a>
+            </div>
+            <div class="link-card">
+                <h4>Internship Kerala</h4>
+                <p>Internship opportunities and placement support for students</p>
+                <a href="https://internshipkerala.org/" target="_blank">Explore Internships</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>Copyright © Gafoor I</p>
+        <p>Assistant Professor, Department of Mathematics</p>
+        <p>NAM College Kallikkandy</p>
+    </footer>
+</body>
+</html>
